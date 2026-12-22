@@ -13,14 +13,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261223023637" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261223023637" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261223025205" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261223025205" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223023637) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223023637) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223023637) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223023637) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223025205) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223025205) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223025205) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223025205) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
 .swapwrap{overflow:hidden}
 </style>
 <style>
@@ -123,7 +123,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261223023637";
+var BUILD="20261223025205";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -431,14 +431,16 @@ function placeSheet(){const sh=$("pfs");sh.style.top="";sh.scrollTop=0;
 function closePf(){const p=$("pf");if(!p.classList.contains("on")||p.classList.contains("out"))return;p.classList.add("out");const done=()=>{p.className="pf";document.body.style.overflow=""};if(matchMedia("(prefers-reduced-motion: reduce)").matches)done();else setTimeout(done,260)}
 $("pf").addEventListener("click",e=>{if(e.target.id==="pfd"||e.target.id==="pfx")closePf()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closePf()});
-/* 길드 조건 접기·펼치기 (들어올 때는 항상 펼쳐진 상태) — 높이를 실제로 재서 부드럽게 */
+/* 길드 조건 접기·펼치기 — 한번 접으면 이 휴대폰에서는 다음에 들어와도 접힌 채로 (기억) — 높이를 실제로 재서 부드럽게 */
 (function(){const s=document.getElementById("gj8"),h=document.getElementById("gjh"),w=document.getElementById("gjc"),inn=w.firstElementChild;
+  const KEY="gjShut";try{if(localStorage.getItem(KEY)==="1"){s.classList.add("shut");h.setAttribute("aria-expanded","false")}}catch(e){}
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let anims=[];
   h.addEventListener("click",()=>{
     const shut=!s.classList.contains("shut");
     const from=w.getBoundingClientRect().height;
     anims.forEach(a=>a.cancel());anims=[];
     s.classList.toggle("shut",shut);h.setAttribute("aria-expanded",String(!shut));
+    try{shut?localStorage.setItem(KEY,"1"):localStorage.removeItem(KEY)}catch(e){}
     if(still)return;
     const to=shut?0:inn.scrollHeight;
     /* 펼칠 때: 빨리 열리다 부드럽게 멈춤 / 접을 때: 살짝 머뭇이다 부드럽게 닫힘 */

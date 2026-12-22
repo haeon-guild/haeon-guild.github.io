@@ -394,10 +394,11 @@ cv.innerHTML=H;
 })();
 /* 그림 미리 받기 */
 const srcs=[...new Set([...Object.values(SKIN).map(x=>x[0]),...A.map(g=>pic(g[2])&&pic(g[2])[0]).filter(Boolean),...JOBS.slice(0,0)])];
-let done=0;const bar=()=>{const b=document.getElementById("cvb"),g=document.getElementById("cvg");if(b)b.style.width=(done/srcs.length*100)+"%";if(g&&done>=srcs.length)g.textContent="화면을 눌러 들어가기"};
+let done=0;const bar=()=>{const b=document.getElementById("cvb"),g=document.getElementById("cvg");if(b)b.style.width=(done/srcs.length*100)+"%";if(g&&done>=srcs.length){ready=true;g.textContent="화면을 눌러 들어가기"}};
 srcs.forEach(u=>{const x=new Image();x.src=u;(x.decode?x.decode():Promise.resolve()).catch(()=>{}).finally(()=>{done++;bar()})});bar();
 document.body.style.overflow="hidden";
-const enter=()=>{cv.classList.add("out");document.body.style.overflow="";setTimeout(()=>cv.remove(),520)};
+let ready=false;setTimeout(()=>{if(!ready){ready=true;const g=document.getElementById("cvg");if(g)g.textContent="화면을 눌러 들어가기"}},10000);
+const enter=()=>{if(!ready&&done<srcs.length)return;cv.classList.add("out");document.body.style.overflow="";setTimeout(()=>cv.remove(),520)};
 cv.addEventListener("click",enter);cv.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();enter()}});
 })();
 

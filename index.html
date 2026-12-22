@@ -250,7 +250,7 @@ const NEED=4;
 function ring(n){const c=new Set(A.filter(g=>g[1]===n&&g[0]===WEEKS[WEEKS.length-1]).map(g=>g[4])).size,p=Math.min(c/NEED,1),ok=c>=NEED;
   return `<svg class="ring" width="14" height="14" viewBox="0 0 36 36" role="img" aria-label="이번 주 출석 ${c}/${NEED}일${ok?", 채움":""}"><title>이번 주 출석 ${c}/${NEED}일</title><circle cx="18" cy="18" r="14" fill="none" stroke="#4a403b" stroke-width="7"/>${c?`<circle cx="18" cy="18" r="14" fill="none" stroke="${ok?"#58c98b":"var(--acc)"}" stroke-width="7" stroke-dasharray="${p*87.96} 87.96" transform="rotate(-90 18 18)"/>`:""}</svg>`}
 /* 게임 프로필에서 옮긴 랭크 점수와 한 줄 소개 (삿걋·대도각참·맞춤법제발 12월 23일, 나머지 12월 22일 캡처 기준) */
-const PINFO={"바쑈":{rp:4377,rk:504,msg:""},"엔믹스":{rp:null,msg:"いつから鏡花水月を遣っていないと錯覚していた？"},"CJ":{rp:4765,rk:217,msg:""},"맞춤법제발":{rp:5129,rk:67,msg:"(*´ω`*) ♡"},"대도각참":{rp:4506,rk:509,msg:"시즌19!!!!!"},"삿걋":{rp:4013,rk:977,msg:"1분 내 누락 접, 같종은 15일 미만 회재, 15일 이상 고엽으로 반사, 우꽉은 먹음"},"커리향":{rp:null,msg:"손수건 따면 접음"}};
+const PINFO={"바쑈":{rp:4377,rk:504,msg:""},"엔믹스":{rp:null,msg:"いつから鏡花水月を遣っていないと錯覚していた？"},"CJ":{rp:4765,rk:217,msg:""},"맞춤법제발":{rp:5338,rk:24,msg:"(*´ω`*) ♡"},"대도각참":{rp:4506,rk:509,msg:"시즌19!!!!!"},"삿걋":{rp:4013,rk:977,msg:"1분 내 누락 접, 같종은 15일 미만 회재, 15일 이상 고엽으로 반사, 우꽉은 먹음"},"커리향":{rp:null,msg:"손수건 따면 접음"}};
 const SUBACC={"엔믹스":"우체국"};
 const WL=(w,l)=>`${w}승`;
 function count(rs,key){const m=new Map;rs.forEach(r=>m.set(r[key],(m.get(r[key])||0)+1));return [...m].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(b[0],"ko"))}

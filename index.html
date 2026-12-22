@@ -93,6 +93,17 @@ html,.pf .sh,.chips{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-s
 .rks i{position:absolute;width:8px;height:8px;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,transparent 20%),linear-gradient(0deg,transparent 42%,#fff 45% 55%,transparent 58%),linear-gradient(90deg,transparent 42%,#fff 45% 55%,transparent 58%);animation:tw 1.8s infinite}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){.rks i{animation:none;opacity:.8}}
+
+.mview .sec{display:none}
+.mh{margin:18px 0 8px;font:700 13px "Noto Sans KR";color:var(--sub)}.mh span{color:var(--ink)}
+.mrow{position:relative;height:126px;margin-bottom:10px;border-radius:12px;overflow:hidden;background:#1d1613}
+.mrow .ma{position:absolute;right:0;top:0;width:250px;height:126px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.mrow .ma img{position:absolute;max-width:none}
+.mrow .mt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:13px 16px;max-width:64%}
+.mtag{font:700 11px "Noto Sans KR";padding:1px 8px;border:1px solid;border-radius:4px;background:rgba(24,19,17,.6);margin-bottom:3px}
+.mn{font:22px "Black Han Sans","Noto Sans KR";letter-spacing:.3px;text-shadow:0 0 6px rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.5);white-space:nowrap}
+.mn .sa{font-size:12px;font-weight:500;color:var(--sub);margin-left:4px}
+.ms{font-size:12px;color:var(--sub);text-shadow:0 0 6px #000}
 </style>
 <script>
 /* 들어올 때마다 항상 맨 위에서 시작 */
@@ -150,6 +161,7 @@ h1{font-size:44px;margin-top:6px}
 <button role="tab" id="tab-week" aria-selected="false">이번 주</button>
 <button role="tab" id="tab-month" aria-selected="false">월별</button>
 <button role="tab" id="tab-season" aria-selected="true">시즌 누적</button>
+<button role="tab" id="tab-member" aria-selected="false">멤버</button>
 </nav>
 <div class="chips" id="chips"></div>
 <p class="sum" id="sum"></p>
@@ -263,6 +275,21 @@ function art(j,w,h,fs,fy,P,full){if(P===undefined)P=pic(j);if(!P)return"";const[
   return `<img src="${src}" alt="" style="width:${(500*sc).toFixed(0)}px;left:calc(50% - ${(cx*sc).toFixed(0)}px);top:${(fy-cy*sc).toFixed(0)}px">`}
 /* 본프로필 큰 사진이 칸을 빈틈없이 덮게 맞추기 */
 /* 맨 위 직업 그림 셋이 칸 위쪽까지 빈틈없이 덮게 */
+
+/* ===== 멤버 (12월 23일 길드원 창 캡처 기준) ===== */
+const MEM=[["실인아", "마스터", 180, 738, null, null, "*.° ˚ .*:..。..。.:*. .*:..。..。.:*.° ˚.*", ["s/6.webp", 350, 138, 64], null], ["청월", "부마스터", 47, 27, null, null, "챙월 바보/길드관련 받습니다(접걸때 사유 적어서 보내주세요)", ["s/7.webp", 236, 179, 73], null], ["나오리", "길드원 담당 운영진", 143, 783, null, null, "(*´∇`*) ♡", ["s/8.webp", 198, 132, 79], null], ["삿걋", "활동 담당 운영진", 206, 417, 4013, 1139, "1분 내 누락 접, 같종은 15일 미만 회재, 15일 이상 고엽으로 반사, 우꽉은 먹음", ["s/3.webp", 225, 150, 75], null], ["선업", "명성 담당 운영진", 137, 3947, null, null, "❄️☃️❄️", ["s/9.webp", 200, 160, 75], null], ["엔믹스", "랭크 담당 운영진", 164, 1080, null, null, "いつから鏡花水月を遣っていないと錯覚していた？", ["s/1.webp", 250, 165, 85], "우체국"], ["CJ", "전투원", 156, 98, 4587, 491, "", null, null], ["암흑", "전투원", 81, 1297, null, null, "\"이곳을 거쳐가는 이여, 조국은 그대를 믿노라\"", ["s/10.webp", 288, 134, 84], null], ["solhe", "전투원", 107, 162, null, null, "과연 내가 잘 살았던게 맞았던 걸까", ["s/12.webp", 291, 106, 66], null], ["국밥", "전투원", 219, 1523, null, null, "◌ɞ◌", null, null], ["곱셈", "전투원", 94, 3, null, null, "", ["s/13.webp", 291, 136, 72], null], ["누이찡", "전투원", 109, 224, null, null, "으으응 언제 ㅇ오ㅑ 8-8", ["s/14.webp", 261, 135, 73], null], ["대도각참", "전투원", 121, 393, 4506, 592, "시즌19!!!!!", ["s/4.webp", 262, 140, 70], null], ["도둑개", "전투원", 75, 321, null, null, "맒보 알바 뛰는중", ["s/15.webp", 260, 107, 60], null], ["도리제", "전투원", 147, 1430, null, null, "누락시 접선", ["s/16.webp", 251, 166, 73], null], ["똶뾃", "전투원", 131, 908, null, null, "아진짜랭겜왜이럼?그냥무지성이네;", ["s/17.webp", 266, 112, 75], null], ["르헤", "전투원", 169, 550, null, null, "╰(+0∪0)╯", ["s/18.webp", 280, 163, 72], null], ["맞춤법제발", "전투원", 135, 222, 5338, 24, "(*´ω`*) ♡", ["s/2.webp", 215, 205, 100], null], ["무덤위", "전투원", 106, 624, null, null, "행복한 하루 보내세요!!!!!!!!!!", ["s/3.webp", 225, 150, 75], null], ["바쑈", "전투원", 208, 925, 4377, 741, "", ["s/0.webp", 205, 150, 75], null], ["백포노", "전투원", 195, 480, null, null, "(　^ω^ )", ["s/17.webp", 266, 112, 75], null], ["보영", "전투원", 192, 45, null, null, "세배 < 깜주에 팝니다 선지급만 받습니당/그외 모든 길드문의 받습니다", ["s/19.webp", 225, 127, 97], null], ["서간파사", "전투원", 98, 145, null, null, "이벤트에서 진 것은 니 실력탓이지 내 탓이 아닙니다", ["s/20.webp", 259, 143, 85], null], ["시도", "전투원", 231, 903, null, null, "👉👉👉🧑‍🦲", ["s/21.webp", 269, 131, 63], null], ["악마의재능", "전투원", 98, 1200, null, null, "랭하는데 사과를 왜함 반사치고 끝내면 그만", ["s/15.webp", 260, 107, 60], null], ["야동", "전투원", 306, 9425, null, null, "너랑 유미랑!", ["s/26.webp", 258, 80, 70], null], ["옵으", "전투원", 114, 331, null, null, "순정", ["s/4.webp", 262, 140, 70], null], ["이우이잉", "전투원", 28, 2, null, null, "", ["s/22.webp", 277, 180, 83], null], ["커리향", "전투원", 125, 777, null, null, "손수건 따면 접음", ["s/5.webp", 217, 120, 95], null], ["되영", "전투원", 131, 982, null, null, "", ["s/23.webp", 343, 94, 67], null], ["미상380", "전투원", 380, 2009, null, null, "", ["s/24.webp", 270, 138, 78], null], ["플레이시크", "전투원", 82, 814, 4687, 389, "너만이 나의 음악이었던 거야 에이미", null, null], ["회채", "전투원", 160, 306, null, null, "멍멍", ["s/27.webp", 217, 190, 95], null], ["132313", "길드원", 36, 136, null, null, "누락시 본계 똶뾃<< 접", null, null], ["뭉실", "길드원", 23, 0, null, null, "만나서 미안", ["s/27.webp", 217, 190, 95], null], ["인아펫", "길드원", 80, 6, null, null, "٩(๑´〰`๑)۶", ["s/25.webp", 302, 172, 65], null]];
+const RC={"마스터":"#ffd45e","부마스터":"#ffb070","길드원 담당 운영진":"#7fc89a","활동 담당 운영진":"#6fc3ff","명성 담당 운영진":"#c48cff","랭크 담당 운영진":"#ff7a8a","전투원":"#a89a8e","길드원":"#7d7068"};
+function memImg(P,fs,fy){if(!P)return"";const[src,cx,cy,s]=P,sc=fs/s;return `<img src="${med(src)}" alt="" style="width:${(500*sc).toFixed(0)}px;left:calc(50% - ${(cx*sc).toFixed(0)}px);top:${(fy-cy*sc).toFixed(0)}px">`}
+function drawMembers(){
+  const grp=[["운영진",MEM.filter(m=>!["전투원","길드원"].includes(m[1]))],["전투원",MEM.filter(m=>m[1]==="전투원")],["길드원",MEM.filter(m=>m[1]==="길드원")]];
+  $("sum").innerHTML=`멤버 <b>${MEM.length}명</b>`;
+  $("list").innerHTML=grp.map(([g,L])=>`<h3 class="mh">${g} <span>${L.length}</span></h3>`+L.map(([n,r,lv,fame,rp,rk,msg,sk,sub])=>`<div class="mrow">
+    <div class="ma">${memImg(sk,62,46)}</div>
+    <div class="mt"><span class="mtag" style="color:${RC[r]};border-color:${RC[r]}">${esc(r.replace(" 운영진",""))}</span>
+    <b class="mn">${esc(n)}${sub?`<small class="sa">(${esc(sub)})</small>`:""}</b>
+    <span class="ms">Lv ${lv} · 명성 ${fame.toLocaleString()}</span>
+    <span class="ms">${rp?`<span style="color:${rpColor(rp)};font-weight:700">${rp.toLocaleString()}</span>${rkHTML(rk)}`:"UNRANKED"}</span></div></div>`).join("")).join("");
+}
 /* 랭크 점수 티어 색: 브론즈 <4500, 실버 4500+, 골드 6000+, 플래티넘 7500+, 마스터 9000+, 그랜드마스터 9500+ */
 const RPT=[[9500,"그랜드마스터","#b57cff"],[9000,"마스터","#5aa0ff"],[7500,"플래티넘","#e9f4f2"],[6000,"골드","#ffd45e"],[4500,"실버","#b9c2cc"],[0,"브론즈","#c98a5a"]];
 const rpTier=rp=>RPT.find(x=>rp>=x[0])[1],rpColor=rp=>RPT.find(x=>rp>=x[0])[2];
@@ -308,6 +335,8 @@ function chips(){
   c.innerHTML=list.map(x=>`<button type="button" aria-pressed="${x===pick}" data-p="${esc(x)}">${esc(x)}</button>`).join("");
 }
 function draw(){
+  document.body.classList.toggle("mview",view==="member");
+  if(view==="member"){chips();drawMembers();return}
   chips();
   const gs=A.filter(inView),q="";
   const all=tally(gs,1),people=all.filter(([n])=>!q||n.includes(q));

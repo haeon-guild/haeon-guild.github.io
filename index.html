@@ -13,14 +13,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261223025205" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261223025205" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261223025612" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261223025612" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223025205) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223025205) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223025205) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223025205) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223025612) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223025612) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223025612) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223025612) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
 .swapwrap{overflow:hidden}
 </style>
 <style>
@@ -123,7 +123,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261223025205";
+var BUILD="20261223025612";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -215,6 +215,7 @@ h1{font-size:44px;margin-top:6px}
 .pf .ph{position:relative;height:300px;overflow:hidden}
 .pf .ph .a{position:absolute;inset:0}
 .pf .ph .a img,.pf .faces .f img{position:absolute;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+.pf .ph .a img{-webkit-mask-image:none;mask-image:none}/*본프로필 사진은 양옆 흐림 없이 테두리까지 꽉*/
 .pf .bl{position:absolute;inset:-30px;background-size:cover;background-position:center 20%;opacity:.55}
 .pf .ph .s{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,19,17,0) 35%,var(--bg) 100%)}
 .pf .ph .t{position:absolute;left:22px;right:22px;bottom:4px}
@@ -324,20 +325,20 @@ function rkHTML(rk){const tiers=[[10,"#ffffff",5],[50,"#ffd45e",4],[100,"#f0e8dc
   const P=[[-14,-40],[88,-30],[36,78],[100,52],[-8,62]];
   const sp=P.slice(0,t[2]).map(([l,tp],i)=>`<i style="left:${l}%;top:${tp}%;animation-delay:${(i*.37).toFixed(2)}s"></i>`).join("");
   return `<small class="rk rkx" style="color:${t[1]}"> <span class="rks">${rk}위${sp}</span></small>`}
-function coverArts(){requestAnimationFrame(()=>document.querySelectorAll("#arts img").forEach(img=>{const b=img.parentElement.getBoundingClientRect(),r=img.getBoundingClientRect();if(!b.width)return;
+function coverArts(){requestAnimationFrame(()=>document.querySelectorAll("#arts img").forEach(img=>{const b=(img.closest("picture")||img).parentElement.getBoundingClientRect(),r=img.getBoundingClientRect();if(!b.width)return;
   let W=r.width,H=W*1.2,L=r.left-b.left,T=r.top-b.top;const k=Math.max(1,(b.width+2)/W,(b.height+2)/H);
   if(k>1){const cx=b.width/2;L=cx-(cx-L)*k;T=T*k;W*=k;H*=k}
   L=Math.min(0,Math.max(L,b.width-W));T=Math.min(0,Math.max(T,b.height-H));
   img.style.width=W.toFixed(1)+"px";img.style.left=L.toFixed(1)+"px";img.style.top=T.toFixed(1)+"px"}))}
 addEventListener("resize",()=>coverArts());
-function coverPh(){const img=document.querySelector("#pfs .ph .a img");if(!img)return;
-  const go=()=>{img.style.transform="";const b=img.parentElement.getBoundingClientRect();if(!b.width)return;
+function coverPh(now){const img=document.querySelector("#pfs .ph .a img");if(!img)return;
+  const go=()=>{img.style.transform="";const b=img.closest(".a").getBoundingClientRect();if(!b.width)return;
     const r=img.getBoundingClientRect();let W=r.width,H=W*1.2,L=r.left-b.left,T=r.top-b.top;
     const k=Math.max(1,(b.width+2)/W,(b.height+2)/H);
     if(k>1){const cx=b.width/2,cy=Math.min(b.height/2,T+H*0.25);L=cx-(cx-L)*k;T=cy-(cy-T)*k;W*=k;H*=k}
     L=Math.min(0,Math.max(L,b.width-W));T=Math.min(0,Math.max(T,b.height-H));
     img.style.width=W.toFixed(1)+"px";img.style.left=L.toFixed(1)+"px";img.style.top=T.toFixed(1)+"px"};
-  requestAnimationFrame(go)}
+  now?go():requestAnimationFrame(go)}
 addEventListener("resize",()=>coverPh());
 let view="week",pick=null,open=null;
 function inView(r){return view==="season"||(view==="week"?r[0]===pick:month(r[0])===pick)}
@@ -422,7 +423,7 @@ async function profile(n){
   const imgs=[...$("pfs").querySelectorAll("img")];
   await Promise.race([Promise.all(imgs.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);
   opening=false;
-  $("pf").className="pf on v"+V;document.body.style.overflow="hidden";$("pfx").focus();placeSheet();
+  $("pf").className="pf on v"+V;document.body.style.overflow="hidden";coverPh(true);$("pfx").focus();placeSheet();
 }
 function placeSheet(){const sh=$("pfs");sh.style.top="";sh.scrollTop=0;
   const st=sh.querySelector(".st");if(!st)return;

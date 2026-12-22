@@ -65,7 +65,18 @@ html,.pf .sh,.chips{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-s
 .row .nm b{text-shadow:0 0 5px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.4)}
 
 
-.gj8{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;padding:8px 22px 14px}
+.gj8{padding:6px 22px 12px}
+.gjh{display:flex;align-items:center;gap:8px;width:100%;padding:6px 0;border:0;background:none;color:var(--ink);cursor:pointer;text-align:left;font-family:"Noto Sans KR"}
+.gjh .gjt{font-size:13px;font-weight:700;color:var(--acc)}
+.gjh .gjm{font-size:12px;color:var(--sub);opacity:0;transition:opacity .25s}
+.gjh .gjx{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.gjh svg{transition:transform .3s}
+.gjh .c{display:none}
+.gj8.shut .gjh .o{display:none}.gj8.shut .gjh .c{display:inline}.gj8.shut .gjh svg{transform:rotate(180deg)}.gj8.shut .gjm{opacity:1}
+.gjw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.gj8.shut .gjw{grid-template-rows:0fr;opacity:0}
+.gji{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;padding-top:2px}
+@media (prefers-reduced-motion:reduce){.gjw,.gjh svg,.gjm{transition:none}}
 .gj8 span{display:block;font-size:12px;color:var(--sub)}
 .gj8 b{display:block;font-size:15px;line-height:1.35;color:var(--ink)}
 .gj8 i{display:block;margin-top:2px;font-style:normal;font-size:11px;color:var(--sub)}
@@ -116,10 +127,13 @@ h1{font-size:44px;margin-top:6px}
 <h1>해온 길드랭크</h1>
 </div>
 </header>
-<section class="gj8" aria-label="길드 조건">
+<section class="gj8" id="gj8" aria-label="길드 조건">
+<button type="button" class="gjh" id="gjh" aria-expanded="true" aria-controls="gjc"><span class="gjt">길드 조건</span><span class="gjm">12/31까지</span><span class="gjx"><span class="o">접기</span><span class="c">펼치기</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<div class="gjw" id="gjc"><div class="gji">
 <div><span>명활 유저</span><b>명성 500<br>활포 3만</b><i>길드 획초 운영</i></div>
 <div><span>길랭 유저</span><b>랭포 5000+<br>길랭 주 4회</b><i>4회 이상 깜, 7회 깜주</i></div>
 <p><em>12/31까지</em> 맞춰 주세요 · 어려우면 <em>실인아</em>에게 접메 주세요</p>
+</div></div>
 </section>
 <nav class="tabs" role="tablist">
 <button role="tab" id="tab-week" aria-selected="false">이번 주</button>
@@ -336,6 +350,10 @@ function placeSheet(){const sh=$("pfs");sh.style.top="";sh.scrollTop=0;
 function closePf(){const p=$("pf");if(!p.classList.contains("on")||p.classList.contains("out"))return;p.classList.add("out");const done=()=>{p.className="pf";document.body.style.overflow=""};if(matchMedia("(prefers-reduced-motion: reduce)").matches)done();else setTimeout(done,260)}
 $("pf").addEventListener("click",e=>{if(e.target.id==="pfd"||e.target.id==="pfx")closePf()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closePf()});
+/* 길드 조건 접기·펼치기 (들어올 때는 항상 펼쳐진 상태) */
+(function(){const s=document.getElementById("gj8"),h=document.getElementById("gjh");
+  h.addEventListener("click",()=>{const shut=s.classList.toggle("shut");h.setAttribute("aria-expanded",String(!shut))})})();
+
 
 function toggle(el){profile(el.dataset.n)}
 $("list").addEventListener("click",e=>{const r=e.target.closest(".row");if(r)toggle(r)});

@@ -13,14 +13,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261223025612" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261223025612" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261223030735" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261223030735" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223025612) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223025612) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223025612) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223025612) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223030735) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223030735) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223030735) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223030735) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
 .swapwrap{overflow:hidden}
 </style>
 <style>
@@ -123,7 +123,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261223025612";
+var BUILD="20261223030735";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -137,6 +137,7 @@ var BUILD="20261223025612";
 .hero .arts img,.row .art img{position:absolute;max-width:none}
 .hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,19,17,0) 0%,rgba(24,19,17,.15) 45%,var(--bg) 100%)}
 .hero .t{position:absolute;left:0;right:0;bottom:0;padding:0 22px}
+.hero{height:auto}.hero .arts,.hero .scrim{display:none}.hero .t{position:static;padding:calc(env(safe-area-inset-top,0px) + 16px) 22px 0}h1{margin-top:2px}/*머리 그림 없앰*/
 .top{display:flex;justify-content:space-between;align-items:baseline}
 .top .s{font-size:28px}.top small{font-size:13px;color:var(--sub);font-weight:700}
 h1{font-size:44px;margin-top:6px}
@@ -379,7 +380,7 @@ function draw(){
 }
 function head(){
   const jw=tally(A,2);
-  $("arts").innerHTML=jw.slice(0,3).map(([j])=>`<div>${art(j,187,232,72,78).replace(/\/m\//g,"/t/")}</div>`).join("");coverArts();
+  if(0)$("arts").innerHTML=jw.slice(0,3).map(([j])=>`<div>${art(j,187,232,72,78).replace(/\/m\//g,"/t/")}</div>`).join("");coverArts();
   const pair=(w,l,m,c)=>`<b>${w}</b><span class="pr"><i style="height:${w/m*100}px;${c?`background:${c};`:""}${w?"":"opacity:.15"}"></i></span>`;
   const wk=WEEKS.map(w=>{const g=A.filter(x=>x[0]===w);const v=g.filter(x=>x[3]).length;return [w,v,g.length-v]}),mx=Math.max(1,...wk.map(x=>x[1]));
   $("trend").innerHTML=wk.map(([w,v,l])=>`<div>${pair(v,l,mx)}${esc(w)}</div>`).join("");

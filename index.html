@@ -13,14 +13,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261223021827" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261223021827" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261223022051" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261223022051" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223021827) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223021827) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223021827) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223021827) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223022051) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223022051) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223022051) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223022051) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
 </style>
 <style>
 :root{color-scheme:dark;--bg:#181311;--panel:#241c19;--ink:#f0e8dc;--sub:#96887c;--acc:#f0a060;--line:#3e322c;--maf:#c4483c;--cit:#6084be}
@@ -122,7 +122,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261223021827";
+var BUILD="20261223022051";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -396,7 +396,7 @@ async function profile(n){
   const lastW=WEEKS[WEEKS.length-1],thisW=all.filter(r=>r[0]===lastW).length;
   const wm=Math.max(1,...WEEKS.map(w=>all.filter(r=>r[0]===w).length));
   const bl=j=>{const k=JOBS.indexOf(j);return k<0?"":`<div class="bl" style="background-image:url(p/b/${k}.webp)"></div>`};
-  const big=`<div class="ph">${bl(top)}<div class="a">${art(top,560,300,68,105,who(n,top))}</div><div class="s"></div>
+  const big=`<div class="ph">${bl(top)}<div class="a">${art(top,560,300,68,105,who(n,top),true)}</div><div class="s"></div>
     <div class="t"><div class="nm" id="pfn">${esc(n)}</div><div class="sub">${ic(top)}주력 직업 ${esc(top)}</div>${PI.msg?`<div class="msg3">“${esc(PI.msg)}”</div>`:""}</div></div>`;
   const lo=L.filter(r=>r[1]===n),lc=(f)=>lo.filter(f).length,wl=(w,l)=>`${w}승`;
   const rpT=PI.rp?`<span class="rpn" style="color:${rpColor(PI.rp)}" title="${rpTier(PI.rp)}">${PI.rp.toLocaleString()}</span>${rkHTML(PI.rk)}`:`<span class="ur">UNRANKED</span>`;
@@ -439,6 +439,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closePf()});
   })})();
 
 
+
+/* 줄을 누르는 순간 프로필 큰 그림을 먼저 받기 시작 (손을 떼기 전에 받아 둠) */
+$("list").addEventListener("pointerdown",e=>{const r=e.target.closest(".row");if(!r||!r.dataset.n)return;const n=r.dataset.n;
+  const top=tally(A.filter(g=>g[1]===n),2)[0][0],P=who(n,top);if(P&&!PRE[P[0]]){const im=new Image();im.src=P[0];PRE[P[0]]=im.decode().catch(()=>{})}},{passive:true});
 function toggle(el){if(el.dataset.n)profile(el.dataset.n)}
 $("list").addEventListener("click",e=>{const r=e.target.closest(".row");if(r)toggle(r)});
 $("list").addEventListener("keydown",e=>{const r=e.target.closest(".row");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(r)}});

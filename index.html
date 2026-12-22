@@ -73,10 +73,14 @@ html,.pf .sh,.chips{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-s
 .gjh svg{transition:transform .3s}
 .gjh .c{display:none}
 .gj8.shut .gjh .o{display:none}.gj8.shut .gjh .c{display:inline}.gj8.shut .gjh svg{transform:rotate(180deg)}.gj8.shut .gjm{opacity:1}
-.gjw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
-.gj8.shut .gjw{grid-template-rows:0fr;opacity:0}
+
+
 .gji{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;padding-top:2px}
-@media (prefers-reduced-motion:reduce){.gjw,.gjh svg,.gjm{transition:none}}
+.gjw{overflow:hidden}
+.gj8.shut .gjw{height:0}
+.gjh svg{transition:transform .42s cubic-bezier(.4,0,.2,1)}
+.gjh .gjm{transition:opacity .3s ease}
+@media (prefers-reduced-motion:reduce){.gjh svg,.gjm{transition:none}}
 .gj8 span{display:block;font-size:12px;color:var(--sub)}
 .gj8 b{display:block;font-size:15px;line-height:1.35;color:var(--ink)}
 .gj8 i{display:block;margin-top:2px;font-style:normal;font-size:11px;color:var(--sub)}
@@ -134,7 +138,7 @@ h1{font-size:44px;margin-top:6px}
 </div>
 </header>
 <section class="gj8" id="gj8" aria-label="길드 조건">
-<button type="button" class="gjh" id="gjh" aria-expanded="true" aria-controls="gjc"><span class="gjt">길드 조건</span><span class="gjm">12/31까지</span><span class="gjx"><span class="o">접기</span><span class="c">펼치기</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<button type="button" class="gjh" id="gjh" aria-expanded="true" aria-controls="gjc"><span class="gjt">길드 조건</span><span class="gjx"><span class="o">접기</span><span class="c">펼치기</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 <div class="gjw" id="gjc"><div class="gji">
 <div><span>명활 유저</span><b>명성 500<br>활포 3만</b><i>길드 획초 운영</i></div>
 <div><span>길랭 유저</span><b>랭포 5000+<br>길랭 주 4회</b><i>4회 이상 깜, 7회 깜주</i></div>
@@ -365,9 +369,22 @@ function placeSheet(){const sh=$("pfs");sh.style.top="";sh.scrollTop=0;
 function closePf(){const p=$("pf");if(!p.classList.contains("on")||p.classList.contains("out"))return;p.classList.add("out");const done=()=>{p.className="pf";document.body.style.overflow=""};if(matchMedia("(prefers-reduced-motion: reduce)").matches)done();else setTimeout(done,260)}
 $("pf").addEventListener("click",e=>{if(e.target.id==="pfd"||e.target.id==="pfx")closePf()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closePf()});
-/* 길드 조건 접기·펼치기 (들어올 때는 항상 펼쳐진 상태) */
-(function(){const s=document.getElementById("gj8"),h=document.getElementById("gjh");
-  h.addEventListener("click",()=>{const shut=s.classList.toggle("shut");h.setAttribute("aria-expanded",String(!shut))})})();
+/* 길드 조건 접기·펼치기 (들어올 때는 항상 펼쳐진 상태) — 높이를 실제로 재서 부드럽게 */
+(function(){const s=document.getElementById("gj8"),h=document.getElementById("gjh"),w=document.getElementById("gjc"),inn=w.firstElementChild;
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let anims=[];
+  h.addEventListener("click",()=>{
+    const shut=!s.classList.contains("shut");
+    const from=w.getBoundingClientRect().height;
+    anims.forEach(a=>a.cancel());anims=[];
+    s.classList.toggle("shut",shut);h.setAttribute("aria-expanded",String(!shut));
+    if(still)return;
+    const to=shut?0:inn.scrollHeight;
+    const ease="cubic-bezier(.4,0,.2,1)",dur=Math.round(Math.min(480,Math.max(300,Math.abs(to-from)*2.6)));
+    anims.push(w.animate([{height:from+"px"},{height:to+"px"}],{duration:dur,easing:ease}));
+    anims.push(inn.animate(shut?[{opacity:1,transform:"translateY(0)"},{opacity:0,transform:"translateY(-6px)"}]
+                                :[{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"translateY(0)"}],
+      {duration:shut?dur*.6:dur*.8,delay:shut?0:dur*.2,easing:"ease-out",fill:"backwards"}));
+  })})();
 
 
 function toggle(el){profile(el.dataset.n)}

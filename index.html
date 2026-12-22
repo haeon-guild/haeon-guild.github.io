@@ -13,14 +13,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261223032244" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261223032244" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261223032635" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261223032635" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223032244) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223032244) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223032244) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223032244) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223032635) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223032635) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223032635) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223032635) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
 .swapwrap{overflow:hidden}
 </style>
 <style>
@@ -123,7 +123,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261223032244";
+var BUILD="20261223032635";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -235,6 +235,7 @@ h1{font-size:44px;margin-top:6px}
 .pf .faces div{flex:1;text-align:center;font-size:13px;color:var(--sub)}
 .pf .faces .f{position:relative;height:120px;overflow:hidden;border-radius:10px;margin-bottom:6px;background:var(--panel)}
 .pf .faces .f img{position:absolute;max-width:none}
+.pf .faces .f.fi{height:76px;display:flex;align-items:center;justify-content:center}.pf .faces .f.fi .ic{width:40px;height:40px}/*많이 이긴 직업: 그림 대신 아이콘*/
 .pf .faces b{display:block;font:24px "Black Han Sans","Noto Sans KR";color:var(--ink)}
 .pf .wkb{display:flex;gap:8px;align-items:flex-end;height:124px;padding-top:14px}
 .pf .wkb div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:1.2;text-align:center;color:var(--sub)}
@@ -386,7 +387,7 @@ function draw(){
 }
 function head(){
   const jw=tally(A,2);
-  $("arts").innerHTML=`<div style="width:100%">${art("마피아",390,275,92,92,undefined,true)}</div>`;coverArts();/*머리 그림: 마피아 한 장*/
+  $("arts").innerHTML=`<div style="width:100%">${art("마피아",390,275,92,92,undefined,true).replace(/\/h\//g,"/x/")}</div>`;coverArts();/*머리 그림: 마피아 한 장*/
   const pair=(w,l,m,c)=>`<b>${w}</b><span class="pr"><i style="height:${w/m*100}px;${c?`background:${c};`:""}${w?"":"opacity:.15"}"></i></span>`;
   const wk=WEEKS.map(w=>{const g=A.filter(x=>x[0]===w);const v=g.filter(x=>x[3]).length;return [w,v,g.length-v]}),mx=Math.max(1,...wk.map(x=>x[1]));
   $("trend").innerHTML=wk.map(([w,v,l])=>`<div>${pair(v,l,mx)}${esc(w)}</div>`).join("");
@@ -420,7 +421,7 @@ async function profile(n){
   const lo=L.filter(r=>r[1]===n),lc=(f)=>lo.filter(f).length,wl=(w,l)=>`${w}승`;
   const rpT=PI.rp?`<span class="rpn" style="color:${rpColor(PI.rp)}" title="${rpTier(PI.rp)}">${PI.rp.toLocaleString()}</span>${rkHTML(PI.rk)}`:`<span class="ur">UNRANKED</span>`;
     const stats=`<div class="st"><div>시즌 누적<b>${wl(all.length,lo.length)}</b></div><div>이번 주<b>${wl(thisW,lc(r=>r[0]===lastW))}</b></div><div>랭크 점수<b>${rpT}</b></div></div>`;
-  const jl=V===4||V===5?`<h3>${jobs[0][1]?"많이 이긴 직업":"플레이한 직업"}</h3><div class="faces">${jobs.slice(0,3).map(([j,c,d])=>`<div><div class="f">${bl(j)}${art(j,140,120,56,52)}</div>${ic(j)} ${esc(j)}<b>${wl(c,d)}</b></div>`).join("")}</div>`:"";
+  const jl=V===4||V===5?`<h3>${jobs[0][1]?"많이 이긴 직업":"플레이한 직업"}</h3><div class="faces">${jobs.slice(0,3).map(([j,c,d])=>`<div><div class="f fi">${ic(j)}</div>${esc(j)}<b>${wl(c,d)}</b></div>`).join("")}</div>`:"";
     const wm2=wm;
     const wk=`<h3>주차별 승 수</h3><div class="wkb">${WEEKS.map(w=>{const c=all.filter(r=>r[0]===w).length,d=lc(r=>r[0]===w);return `<div><b>${c}</b><span class="pr"><i style="height:${c/wm2*70}px;${c?"":"opacity:.15"}"></i></span>${esc(w.replace("주차","주")).replace(" ","<br>")}</div>`}).join("")}</div>`;
   const nm2=`<div class="nm nm2" style="display:none" id="pfn">${esc(n)}</div><div class="sub nm2" style="display:none">${ic(top)}주력 직업 ${esc(top)}</div>`;

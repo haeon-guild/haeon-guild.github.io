@@ -54,10 +54,6 @@ html,.pf .sh,.chips{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-s
 #cv .go{font:700 14px "Noto Sans KR";color:var(--sub);animation:blink 1.6s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}
 #cv .bar{height:3px;background:#2b2320;border-radius:2px;overflow:hidden}#cv .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 #cv img{position:absolute;max-width:none;pointer-events:none}
-.hero{height:auto!important;padding:18px 22px 2px}.hero .arts,.hero .scrim{display:none!important}
-.hero .t{position:static!important;padding:0!important;display:flex;align-items:baseline;gap:8px}
-.hero .t .top{order:2;margin:0 0 0 auto!important}.hero .t .top .bh{display:none}.hero .t .top small{font-size:12px}
-.hero h1{order:1;margin:0!important;font-size:22px!important;line-height:1.2}.hero h1::before{content:"시즌19 ";color:var(--acc)}
 .chips[hidden]{display:none!important}
 .sec h2{margin-bottom:26px!important}
 .pf .rk{font:500 13px "Noto Sans KR";color:var(--sub)}.pf .ur{font:500 15px "Noto Sans KR";color:var(--sub)}
@@ -147,7 +143,7 @@ h1{font-size:44px;margin-top:6px}
 .pf .dim{position:absolute;inset:0;background:rgba(10,7,6,.72)}
 .pf .sh{position:absolute;left:0;right:0;top:max(110px,16vh);bottom:0;width:100%;margin:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;animation:up .34s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px)}
 @keyframes up{from{transform:translateY(100%)}}@keyframes down{to{transform:translateY(100%)}}@keyframes fin{from{opacity:0}}@keyframes fout{to{opacity:0}}.pf.on .dim{animation:fin .3s ease-out}.pf.out .sh{animation:down .26s cubic-bezier(.4,0,1,1) forwards}.pf.out .dim{animation:fout .26s ease-in forwards}@media (prefers-reduced-motion:reduce){.pf .sh,.pf .dim{animation:none!important}}
-.pf .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px;border-radius:22px;border:0;background:rgba(0,0,0,.45);color:var(--ink);font-size:22px;cursor:pointer}
+.pf .x{position:absolute;width:1px!important;height:1px!important;padding:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0;right:12px;top:12px;z-index:3;width:44px;height:44px;border-radius:22px;border:0;background:rgba(0,0,0,.45);color:var(--ink);font-size:22px;cursor:pointer}
 .pf .ph{position:relative;height:300px;overflow:hidden}
 .pf .ph .a{position:absolute;inset:0}
 .pf .ph .a img,.pf .faces .f img{position:absolute;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
@@ -223,6 +219,16 @@ const NOSKIN=new Set(["CJ"]);
 const who=(n,j)=>NOSKIN.has(n)?null:(SKIN[n]||pic(j));
 function art(j,w,h,fs,fy,P){if(P===undefined)P=pic(j);if(!P)return"";const[src,cx,cy,s]=P,sc=fs/s;
   return `<img src="${src}" alt="" style="width:${(500*sc).toFixed(0)}px;left:calc(50% - ${(cx*sc).toFixed(0)}px);top:${(fy-cy*sc).toFixed(0)}px">`}
+/* 본프로필 큰 사진이 칸을 빈틈없이 덮게 맞추기 */
+function coverPh(){const img=document.querySelector("#pfs .ph .a img");if(!img)return;
+  const go=()=>{img.style.transform="";const b=img.parentElement.getBoundingClientRect();if(!b.width)return;
+    const r=img.getBoundingClientRect();let W=r.width,H=W*1.2,L=r.left-b.left,T=r.top-b.top;
+    const k=Math.max(1,(b.width+2)/W,(b.height+2)/H);
+    if(k>1){const cx=b.width/2,cy=Math.min(b.height/2,T+H*0.25);L=cx-(cx-L)*k;T=cy-(cy-T)*k;W*=k;H*=k}
+    L=Math.min(0,Math.max(L,b.width-W));T=Math.min(0,Math.max(T,b.height-H));
+    img.style.width=W.toFixed(1)+"px";img.style.left=L.toFixed(1)+"px";img.style.top=T.toFixed(1)+"px"};
+  requestAnimationFrame(go)}
+addEventListener("resize",()=>coverPh());
 let view="season",pick=null,open=null;
 function inView(r){return view==="season"||(view==="week"?r[0]===pick:month(r[0])===pick)}
 function recs(){return R.filter(inView)}
@@ -294,11 +300,16 @@ async function profile(n){
     const wk=`<h3>주차별 승 수</h3><div class="wkb">${WEEKS.map(w=>{const c=all.filter(r=>r[0]===w).length,d=lc(r=>r[0]===w);return `<div><b>${c}</b><span class="pr"><i style="height:${c/wm2*70}px;${c?"":"opacity:.15"}"></i></span>${esc(w.replace("주차","주")).replace(" ","<br>")}</div>`}).join("")}</div>`;
   const nm2=`<div class="nm nm2" style="display:none" id="pfn">${esc(n)}</div><div class="sub nm2" style="display:none">${ic(top)}주력 직업 ${esc(top)}</div>`;
   $("pfs").innerHTML=`<button class="x" id="pfx" aria-label="닫기">×</button>${V===6?"":big}<div class="bd">${V===6?nm2.replace(/display:none/g,""):""}${stats}${jl}${wk}</div>`;
+  coverPh();
   const imgs=[...$("pfs").querySelectorAll("img")];
   await Promise.race([Promise.all(imgs.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);
   opening=false;
-  $("pf").className="pf on v"+V;document.body.style.overflow="hidden";$("pfx").focus();
+  $("pf").className="pf on v"+V;document.body.style.overflow="hidden";$("pfx").focus();placeSheet();
 }
+function placeSheet(){const sh=$("pfs");sh.style.top="";sh.scrollTop=0;
+  const st=sh.querySelector(".st");if(!st)return;
+  const s=sh.getBoundingClientRect(),r=st.getBoundingClientRect();
+  const upto=r.bottom-s.top+18; sh.style.top=Math.max(110,Math.round(innerHeight-upto))+"px"}
 function closePf(){const p=$("pf");if(!p.classList.contains("on")||p.classList.contains("out"))return;p.classList.add("out");const done=()=>{p.className="pf";document.body.style.overflow=""};if(matchMedia("(prefers-reduced-motion: reduce)").matches)done();else setTimeout(done,260)}
 $("pf").addEventListener("click",e=>{if(e.target.id==="pfd"||e.target.id==="pfx")closePf()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closePf()});

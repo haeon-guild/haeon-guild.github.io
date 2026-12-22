@@ -96,13 +96,14 @@ html,.pf .sh,.chips{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-s
 
 .mview .sec{display:none}
 .mh{margin:18px 0 8px;font:700 13px "Noto Sans KR";color:var(--sub)}.mh span{color:var(--ink)}
-.mrow{position:relative;height:126px;margin-bottom:10px;border-radius:12px;overflow:hidden;background:#1d1613}
-.mrow .ma{position:absolute;right:0;top:0;width:250px;height:126px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mrow{position:relative;height:74px;border-radius:10px;overflow:hidden;background:#1d1613}
+.mrow .ma{position:absolute;right:0;top:0;width:120px;height:74px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%);mask-image:linear-gradient(90deg,transparent,#000 50%)}
 .mrow .ma img{position:absolute;max-width:none}
-.mrow .mt{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;padding:0 16px;max-width:64%}
-.mtag{font:700 12px "Noto Sans KR";margin-bottom:2px;text-shadow:0 0 6px #000,0 0 12px #000}
-.mn{font:22px "Black Han Sans","Noto Sans KR";letter-spacing:.3px;text-shadow:0 0 6px rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.5);white-space:nowrap}
-.mn .sa{font-size:12px;font-weight:500;color:var(--sub);margin-left:4px}
+.mrow .mt{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;padding:0 10px;max-width:100%}
+.mtag{font:700 10px "Noto Sans KR";margin-bottom:1px;text-shadow:0 0 6px #000,0 0 12px #000}
+.mn{font:17px "Black Han Sans","Noto Sans KR";letter-spacing:.2px;text-shadow:0 0 6px rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.6);white-space:nowrap}
+.mn .sa{font-size:10px;font-weight:500;color:var(--sub);margin-left:4px}
 .ms{font-size:12px;color:var(--sub);text-shadow:0 0 6px #000}
 </style>
 <script>
@@ -115,7 +116,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261223014453";
+var BUILD="20261223014726";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -289,11 +290,11 @@ function memImg(P,fs,fy){if(!P)return"";const[src,cx,cy,s]=P,sc=fs/s;return `<im
 function drawMembers(){
   const grp=[["운영진",MEM.filter(m=>!["전투원","길드원"].includes(m[1]))],["전투원",MEM.filter(m=>m[1]==="전투원")],["길드원",MEM.filter(m=>m[1]==="길드원")]];
   $("sum").innerHTML=`멤버 <b>${MEM.length}명</b>`;
-  $("list").innerHTML=grp.map(([g,L])=>`<h3 class="mh">${g} <span>${L.length}</span></h3>`+L.map(([n,r,lv,fame,rp,rk,msg,sk,sub])=>`<div class="mrow">
-    <div class="ma">${memImg(sk,62,46)}</div>
+  $("list").innerHTML=grp.map(([g,L])=>`<h3 class="mh">${g} <span>${L.length}</span></h3><div class="mgrid">`+L.map(([n,r,lv,fame,rp,rk,msg,sk,sub])=>`<div class="mrow">
+    <div class="ma">${memImg(sk,40,28)}</div>
     <div class="mt"><span class="mtag" style="color:${RC[r]}">${esc(r.replace(" 운영진",""))}</span>
     <b class="mn">${esc(n)}${sub?`<small class="sa">(${esc(sub)})</small>`:""}</b>
-</div></div>`).join("")).join("");
+</div></div>`).join("")+`</div>`).join("");
 }
 /* 랭크 점수 티어 색: 브론즈 <4500, 실버 4500+, 골드 6000+, 플래티넘 7500+, 마스터 9000+, 그랜드마스터 9500+ */
 const RPT=[[9500,"그랜드마스터","#b57cff"],[9000,"마스터","#5aa0ff"],[7500,"플래티넘","#e9f4f2"],[6000,"골드","#ffd45e"],[4500,"실버","#b9c2cc"],[0,"브론즈","#c98a5a"]];

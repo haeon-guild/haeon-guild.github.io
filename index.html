@@ -13,14 +13,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261223020925" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261223020925" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261223021026" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261223021026" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223020925) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223020925) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223020925) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223020925) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223021026) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223021026) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223021026) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223021026) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
 </style>
 <style>
 :root{color-scheme:dark;--bg:#181311;--panel:#241c19;--ink:#f0e8dc;--sub:#96887c;--acc:#f0a060;--line:#3e322c;--maf:#c4483c;--cit:#6084be}
@@ -122,7 +122,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261223020925";
+var BUILD="20261223021026";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -287,7 +287,7 @@ const who=(n,j)=>NOSKIN.has(n)?null:(SKIN[n]||pic(j));
 const med=u=>u.replace(/^(s|p)\//,"$1/m/"),tiny=u=>u.replace(/^(s|p)\//,"$1/t/"),blr=u=>u.replace(/^(s|p)\//,"$1/b/");
 /* 화면에 보일 크기에 맞춰 작은 그림부터 고름 */
 const fit=(u,cssW)=>cssW<=300?tiny(u):med(u);
-function art(j,w,h,fs,fy,P,full){if(P===undefined)P=pic(j);if(!P)return"";const[src0,cx,cy,s]=P,sc=fs/s,src=full?src0:fit(src0,500*sc);
+function art(j,w,h,fs,fy,P,full){if(P===undefined)P=pic(j);if(!P)return"";if(w===150&&h===68&&fs===40&&fy===24&&!full)return `<img src="r/${P[0].replace(/\//g,"").replace(".webp","")}.webp" alt="" style="width:250px;height:68px;left:0;top:0">`;const[src0,cx,cy,s]=P,sc=fs/s,src=full?src0:fit(src0,500*sc);
   return `<img src="${src}" alt="" style="width:${(500*sc).toFixed(0)}px;left:calc(50% - ${(cx*sc).toFixed(0)}px);top:${(fy-cy*sc).toFixed(0)}px">`}
 /* 본프로필 큰 사진이 칸을 빈틈없이 덮게 맞추기 */
 /* 맨 위 직업 그림 셋이 칸 위쪽까지 빈틈없이 덮게 */

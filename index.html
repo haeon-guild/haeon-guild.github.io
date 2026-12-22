@@ -351,11 +351,18 @@ const foot=(extra="")=>`<div style="position:relative;padding:0 28px 44px;${extr
 let H="";
 if(C===8){H=`<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px"><div class="t1" style="font-size:18px">시즌19</div><div class="t2" style="font-size:60px;text-align:center">해온<br>길드랭크</div><div style="width:60%;margin-top:26px" class="bar"><i id="cvb"></i></div><div class="go" id="cvg" style="margin-top:12px">불러오는 중…</div></div>`}
 cv.innerHTML=H;
-/* 카톡 안 브라우저면 기본 브라우저로 이 페이지를 다시 열기 */
-if(/KAKAOTALK/i.test(navigator.userAgent)){
-  location.href="kakaotalk://web/openExternal?url="+encodeURIComponent("https://haeon-guild.github.io/");
-  if(/android/i.test(navigator.userAgent))setTimeout(()=>{location.href="kakaotalk://inappbrowser/close"},1500);
-}
+/* 카톡 안 브라우저면 바깥 브라우저(아이폰=사파리, 안드로이드=크롬 등)로 이 페이지를 다시 열기 */
+(function(){
+  const ua=navigator.userAgent||"", me="https://haeon-guild.github.io/";
+  if(!/KAKAOTALK/i.test(ua))return;
+  if(/android/i.test(ua)){
+    location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(me);
+    setTimeout(()=>{location.href="intent://haeon-guild.github.io/#Intent;scheme=https;end"},800);
+    setTimeout(()=>{location.href="kakaotalk://inappbrowser/close"},2000);
+  }else{
+    location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(me);
+  }
+})();
 /* 그림 미리 받기 */
 const srcs=[...new Set([...Object.values(SKIN).map(x=>x[0]),...A.map(g=>pic(g[2])&&pic(g[2])[0]).filter(Boolean),...JOBS.slice(0,0)])];
 let done=0;const bar=()=>{const b=document.getElementById("cvb"),g=document.getElementById("cvg");if(b)b.style.width=(done/srcs.length*100)+"%";if(g&&done>=srcs.length)g.textContent="화면을 눌러 들어가기"};

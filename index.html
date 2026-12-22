@@ -64,18 +64,13 @@ html,.pf .sh,.chips{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-s
 #pfs .ph .nm,#pfs .nm{text-shadow:0 0 6px rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.5)}
 .row .nm b{text-shadow:0 0 5px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.4)}
 
-.h1g{display:flex;align-items:center;gap:12px}
-.gjb{flex:none;border:0;cursor:pointer;padding:6px 12px;border-radius:16px;background:rgba(240,160,96,.16);color:var(--acc);font:700 13px "Noto Sans KR";letter-spacing:0;line-height:1.2;transform:translateY(2px)}
-.gjb:active{background:rgba(240,160,96,.3)}
-.gjs{top:auto!important;max-height:85vh;padding:28px 24px calc(34px + env(safe-area-inset-bottom,0px))!important}
-.gjs h2{margin:0 0 18px;font:400 28px "Black Han Sans";color:var(--ink)}
-.gjs .gr{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.gjs .gr b{flex:none;width:72px;color:var(--acc);font-size:15px}
-.gjs .gr p{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
-.gjs .gr p span{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--sub)}
-.gjs .gn{margin-top:6px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;line-height:1.75;color:var(--ink)}
-.gjs .gn em{font-style:normal;color:var(--acc);font-weight:700}
-.gjs .gn small{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
+
+.gj8{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;padding:8px 22px 14px}
+.gj8 span{display:block;font-size:12px;color:var(--sub)}
+.gj8 b{display:block;font-size:15px;line-height:1.35;color:var(--ink)}
+.gj8 i{display:block;margin-top:2px;font-style:normal;font-size:11px;color:var(--sub)}
+.gj8 p{grid-column:1/-1;margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--sub)}
+.gj8 em{font-style:normal;color:var(--acc);font-weight:700}
 </style>
 <script>
 /* 들어올 때마다 항상 맨 위에서 시작 */
@@ -118,9 +113,14 @@ h1{font-size:44px;margin-top:6px}
 <div class="scrim"></div>
 <div class="t">
 <div class="top"><span class="bh s">시즌19</span><small>매일 밤 11시 갱신</small></div>
-<h1 class="h1g"><span>해온 길드랭크</span><button type="button" class="gjb" id="gjb" aria-haspopup="dialog">길드 조건</button></h1>
+<h1>해온 길드랭크</h1>
 </div>
 </header>
+<section class="gj8" aria-label="길드 조건">
+<div><span>명활 유저</span><b>명성 500<br>활포 3만</b><i>길드 획초 운영</i></div>
+<div><span>길랭 유저</span><b>랭포 5000+<br>길랭 주 4회</b><i>4회 이상 깜, 7회 깜주</i></div>
+<p>금장 유지를 위한 새 길조예요. 기존 길드원은 <em>12/31까지</em> 맞춰 주세요. 안 맞으면 무통보 정리해요. 사정이 있으면 <em>실인아</em>에게 미리 접메 주세요.</p>
+</section>
 <nav class="tabs" role="tablist">
 <button role="tab" id="tab-week" aria-selected="false">이번 주</button>
 <button role="tab" id="tab-month" aria-selected="false">월별</button>
@@ -192,12 +192,6 @@ h1{font-size:44px;margin-top:6px}
 .v5 .ph{height:170px}.v5 .ph .a{opacity:.35}
 .v6 .ph{display:none}.v6 .bd{padding-top:56px}.v6 .nm2{display:block!important}
 </style>
-<div class="pf gjp" id="gjp" role="dialog" aria-modal="true" aria-labelledby="gjt"><div class="dim" id="gjd"></div><div class="sh gjs" id="gjs">
-<h2 id="gjt">길드 조건</h2>
-<div class="gr"><b>명활 유저</b><p>명성 500 · 활포 3만<span>길드 획초 운영 O</span></p></div>
-<div class="gr"><b>길랭 유저</b><p>랭포 5000 이상 · 길랭 주 4회<span>4회 이상 깜, 7회 깜주</span></p></div>
-<div class="gn">금장 유지를 위한 새로운 길조입니다.<br>기존 길드원들 <em>12월 31일까지</em> 길조 맞춰 주세요!!<br>추후 확인해 보고 안 맞춰져 있으면 무통보 정리합니다.<br><small>못 맞추는 사정이 있으면 미리 접메 해 주세요.</small></div>
-</div></div>
 <div class="pf" id="pf" role="dialog" aria-modal="true" aria-labelledby="pfn"><div class="dim" id="pfd"></div><div class="sh" id="pfs"></div></div>
 
 <style>
@@ -342,13 +336,6 @@ function placeSheet(){const sh=$("pfs");sh.style.top="";sh.scrollTop=0;
 function closePf(){const p=$("pf");if(!p.classList.contains("on")||p.classList.contains("out"))return;p.classList.add("out");const done=()=>{p.className="pf";document.body.style.overflow=""};if(matchMedia("(prefers-reduced-motion: reduce)").matches)done();else setTimeout(done,260)}
 $("pf").addEventListener("click",e=>{if(e.target.id==="pfd"||e.target.id==="pfx")closePf()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closePf()});
-/* 길드 조건 창 */
-(function(){const p=document.getElementById("gjp"),b=document.getElementById("gjb");
-  const open=()=>{p.className="pf gjp on";document.body.style.overflow="hidden"};
-  const close=()=>{if(!p.classList.contains("on")||p.classList.contains("out"))return;p.classList.add("out");setTimeout(()=>{p.className="pf gjp";document.body.style.overflow="";b.focus()},260)};
-  b.addEventListener("click",e=>{e.stopPropagation();open()});
-  document.getElementById("gjd").addEventListener("click",close);
-  addEventListener("keydown",e=>{if(e.key==="Escape")close()});})();
 
 function toggle(el){profile(el.dataset.n)}
 $("list").addEventListener("click",e=>{const r=e.target.closest(".row");if(r)toggle(r)});

@@ -13,14 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261223022907" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261223022907" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261223023637" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261223023637" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223022907) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223022907) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223022907) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223022907) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261223023637) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261223023637) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261223023637) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261223023637) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+.swapwrap{overflow:hidden}
 </style>
 <style>
 :root{color-scheme:dark;--bg:#181311;--panel:#241c19;--ink:#f0e8dc;--sub:#96887c;--acc:#f0a060;--line:#3e322c;--maf:#c4483c;--cit:#6084be}
@@ -122,7 +123,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261223022907";
+var BUILD="20261223023637";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -176,7 +177,7 @@ h1{font-size:44px;margin-top:6px}
 <button role="tab" id="tab-season" aria-selected="false">시즌 누적</button>
 <button role="tab" id="tab-member" aria-selected="false">멤버</button>
 </nav>
-<div class="chips" id="chips"></div>
+<div class="swapwrap"><div class="chips" id="chips"></div>
 <p class="sum" id="sum"></p>
 
 <style>
@@ -203,7 +204,7 @@ h1{font-size:44px;margin-top:6px}
 .wk i{display:block;width:100%;max-width:26px;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px}
 .empty{padding:30px 0;color:var(--sub);text-align:center}
 </style>
-<div class="list" id="list"></div>
+<div class="list" id="list"></div></div>
 <style>
 .pf{position:fixed;inset:0;z-index:50;display:none}
 .pf.on{display:block}
@@ -284,11 +285,15 @@ const pic=j=>{const k=JOBS.indexOf(j);return k<0?null:[`p/${k}.webp`,...FACE[j]]
 /* 게임 프로필에 스킨이 없거나, 원본 그림을 아직 못 구한 사람은 그림 칸을 비워 둠 */
 const NOSKIN=new Set(["CJ"]);
 const who=(n,j)=>NOSKIN.has(n)?null:(SKIN[n]||pic(j));
+/* 아비프(더 작은 그림 형식)를 쓸 수 있는지 확인 — 되면 아비프, 안 되면 웹피 */
+let AV=false;const avOK=new Promise(res=>{const i=new Image();i.onload=()=>{AV=i.width>0;res()};i.onerror=()=>res();i.src="data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAAGiAhoNCAyExlHh4Yhh5555oAAAJBAyRxhQr4="});
+const av=u=>AV?u.replace(/\.webp$/,".avif"):u;
+const pict=(src,st)=>`<picture><source srcset="${src.replace(/\.webp$/,".avif")}" type="image/avif"><img src="${src}" alt="" style="${st}"></picture>`;
 const hq=u=>u.replace(/^(s|p)\//,"$1/h/"),med=u=>u.replace(/^(s|p)\//,"$1/m/"),tiny=u=>u.replace(/^(s|p)\//,"$1/t/"),blr=u=>u.replace(/^(s|p)\//,"$1/b/");
 /* 화면에 보일 크기에 맞춰 작은 그림부터 고름 */
 const fit=(u,cssW)=>cssW<=300?tiny(u):med(u);
-function art(j,w,h,fs,fy,P,full){if(P===undefined)P=pic(j);if(!P)return"";if(w===150&&h===68&&fs===40&&fy===24&&!full)return `<img src="r/${P[0].replace(/\//g,"").replace(".webp","")}.webp" alt="" style="width:250px;height:68px;left:0;top:0">`;const[src0,cx,cy,s]=P,sc=fs/s,src=full?hq(src0):fit(src0,500*sc);
-  return `<img src="${src}" alt="" style="width:${(500*sc).toFixed(0)}px;left:calc(50% - ${(cx*sc).toFixed(0)}px);top:${(fy-cy*sc).toFixed(0)}px">`}
+function art(j,w,h,fs,fy,P,full){if(P===undefined)P=pic(j);if(!P)return"";if(w===150&&h===68&&fs===40&&fy===24&&!full)return pict(`r/${P[0].replace(/\//g,"").replace(".webp","")}.webp`,"width:250px;height:68px;left:0;top:0");const[src0,cx,cy,s]=P,sc=fs/s,src=full?hq(src0):fit(src0,500*sc);
+  return pict(src,`width:${(500*sc).toFixed(0)}px;left:calc(50% - ${(cx*sc).toFixed(0)}px);top:${(fy-cy*sc).toFixed(0)}px`)}
 /* 본프로필 큰 사진이 칸을 빈틈없이 덮게 맞추기 */
 /* 맨 위 직업 그림 셋이 칸 위쪽까지 빈틈없이 덮게 */
 
@@ -373,7 +378,7 @@ function draw(){
 }
 function head(){
   const jw=tally(A,2);
-  $("arts").innerHTML=jw.slice(0,3).map(([j])=>`<div>${art(j,187,232,72,78)}</div>`).join("");coverArts();
+  $("arts").innerHTML=jw.slice(0,3).map(([j])=>`<div>${art(j,187,232,72,78).replace(/\/m\//g,"/t/")}</div>`).join("");coverArts();
   const pair=(w,l,m,c)=>`<b>${w}</b><span class="pr"><i style="height:${w/m*100}px;${c?`background:${c};`:""}${w?"":"opacity:.15"}"></i></span>`;
   const wk=WEEKS.map(w=>{const g=A.filter(x=>x[0]===w);const v=g.filter(x=>x[3]).length;return [w,v,g.length-v]}),mx=Math.max(1,...wk.map(x=>x[1]));
   $("trend").innerHTML=wk.map(([w,v,l])=>`<div>${pair(v,l,mx)}${esc(w)}</div>`).join("");
@@ -387,10 +392,10 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
 const V=4;
 const PRE={};
-function preload(){[...new Set([...new Set(A.map(r=>r[2]))].map(j=>pic(j)&&med(pic(j)[0])).concat(Object.values(SKIN).map(x=>med(x[0]))).filter(Boolean))].forEach(src=>{if(PRE[src])return;const im=new Image();im.src=src;PRE[src]=im.decode().catch(()=>{});})}
+function preload(){[...new Set(A.map(r=>r[2]))].map(j=>pic(j)&&med(pic(j)[0])).filter(Boolean).forEach(src=>{if(PRE[src])return;const im=new Image();im.src=av(src);PRE[src]=im.decode().catch(()=>{})})}
 /* 본프로필 큰 그림: 받아서 풀어 둔 것 기록 */
 const DONE=new Set();
-function fetchFull(src){if(!PRE[src]){const im=new Image();im.src=src;PRE[src]=im.decode().then(()=>DONE.add(src)).catch(()=>{})}return PRE[src]}
+function fetchFull(src){if(!PRE[src]){const im=new Image();im.src=av(src);PRE[src]=im.decode().then(()=>DONE.add(src)).catch(()=>{})}return PRE[src]}
 /* 들어간 뒤 휴대폰이 한가할 때 목록에 있는 사람들 큰 그림을 하나씩 미리 받아 둠 */
 function warmFull(){const L2=[...document.querySelectorAll("#list .row[data-n]")].map(r=>{const n=r.dataset.n,top=tally(A.filter(g=>g[1]===n),2)[0][0],P=who(n,top);return P&&hq(P[0])}).filter(Boolean);
   let i=0;const next=()=>{if(i>=L2.length)return;fetchFull(L2[i++]).then(()=>(window.requestIdleCallback||setTimeout)(next))};next()}
@@ -520,9 +525,9 @@ cv.innerHTML=H;
   }
 })();
 /* 그림 미리 받기 */
-const srcs=[...new Set([...document.querySelectorAll("#list img,#arts img")].map(i=>i.getAttribute("src")).concat([...document.querySelectorAll("#list .bl")].map(b=>(b.style.backgroundImage.match(/url\("?([^")]+)/)||[])[1]).filter(Boolean)))];
-let done=0;const bar=()=>{const b=document.getElementById("cvb"),g=document.getElementById("cvg");if(b)b.style.width=(done/srcs.length*100)+"%";if(done>=srcs.length&&!ready){ready=true;if(g)g.textContent="화면을 눌러 들어가기";setTimeout(()=>{try{warmFull()}catch(e){}preload()},50)}};
-srcs.forEach(u=>{const x=new Image();x.src=u;(x.decode?x.decode():Promise.resolve()).catch(()=>{}).finally(()=>{done++;bar()})});bar();
+const waits=[...document.querySelectorAll("#list img,#arts img")].map(i=>()=>i.decode()).concat([...new Set([...document.querySelectorAll("#list .bl")].map(b=>(b.style.backgroundImage.match(/url\("?([^")]+)/)||[])[1]).filter(Boolean))].map(u=>()=>{const x=new Image();x.src=u;return x.decode()}));
+const srcs=waits;let done=0;const bar=()=>{const b=document.getElementById("cvb"),g=document.getElementById("cvg");if(b)b.style.width=(done/Math.max(1,srcs.length)*100)+"%";if(done>=srcs.length&&!ready){ready=true;if(g)g.textContent="화면을 눌러 들어가기";setTimeout(()=>{avOK.then(()=>{try{warmFull()}catch(e){}preload()})},50)}};
+waits.forEach(f=>{Promise.resolve().then(f).catch(()=>{}).finally(()=>{done++;bar()})});bar();
 document.body.style.overflow="hidden";
 let ready=false;setTimeout(()=>{if(!ready){ready=true;setTimeout(preload,50);const g=document.getElementById("cvg");if(g)g.textContent="화면을 눌러 들어가기"}},10000);
 const enter=()=>{if(!ready&&done<srcs.length)return;cv.classList.add("out");setTimeout(()=>{try{warmFull()}catch(e){}},900);document.body.style.overflow="";setTimeout(()=>cv.remove(),520)};

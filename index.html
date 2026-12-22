@@ -115,7 +115,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261223014402";
+var BUILD="20261223014453";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -164,9 +164,9 @@ h1{font-size:44px;margin-top:6px}
 </div></div>
 </section>
 <nav class="tabs" role="tablist">
-<button role="tab" id="tab-week" aria-selected="false">이번 주</button>
+<button role="tab" id="tab-week" aria-selected="true">이번 주</button>
 <button role="tab" id="tab-month" aria-selected="false">월별</button>
-<button role="tab" id="tab-season" aria-selected="true">시즌 누적</button>
+<button role="tab" id="tab-season" aria-selected="false">시즌 누적</button>
 <button role="tab" id="tab-member" aria-selected="false">멤버</button>
 </nav>
 <div class="chips" id="chips"></div>
@@ -319,7 +319,7 @@ function coverPh(){const img=document.querySelector("#pfs .ph .a img");if(!img)r
     img.style.width=W.toFixed(1)+"px";img.style.left=L.toFixed(1)+"px";img.style.top=T.toFixed(1)+"px"};
   requestAnimationFrame(go)}
 addEventListener("resize",()=>coverPh());
-let view="season",pick=null,open=null;
+let view="week",pick=null,open=null;
 function inView(r){return view==="season"||(view==="week"?r[0]===pick:month(r[0])===pick)}
 function recs(){return R.filter(inView)}
 const A=R.map(r=>[r[0],r[1],r[2],1,r[3]]).concat(L.map(r=>[r[0],r[1],r[2],0,r[3]]));

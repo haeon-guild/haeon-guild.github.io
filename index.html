@@ -78,7 +78,8 @@ html,.pf .sh,.chips{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-s
 .gji{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;padding-top:2px}
 .gjw{overflow:hidden}
 .gj8.shut .gjw{height:0}
-.gjh svg{transition:transform .42s cubic-bezier(.4,0,.2,1)}
+.gjh svg{transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.gji{transform-origin:50% 0}
 .gjh .gjm{transition:opacity .3s ease}
 @media (prefers-reduced-motion:reduce){.gjh svg,.gjm{transition:none}}
 .gj8 span{display:block;font-size:12px;color:var(--sub)}
@@ -257,7 +258,8 @@ const pic=j=>{const k=JOBS.indexOf(j);return k<0?null:[`p/${k}.webp`,...FACE[j]]
 /* 게임 프로필에 스킨이 없거나, 원본 그림을 아직 못 구한 사람은 그림 칸을 비워 둠 */
 const NOSKIN=new Set(["CJ"]);
 const who=(n,j)=>NOSKIN.has(n)?null:(SKIN[n]||pic(j));
-function art(j,w,h,fs,fy,P){if(P===undefined)P=pic(j);if(!P)return"";const[src,cx,cy,s]=P,sc=fs/s;
+const med=u=>u.replace(/^(s|p)\//,"$1/m/");
+function art(j,w,h,fs,fy,P,full){if(P===undefined)P=pic(j);if(!P)return"";const[src0,cx,cy,s]=P,sc=fs/s,src=full?src0:med(src0);
   return `<img src="${src}" alt="" style="width:${(500*sc).toFixed(0)}px;left:calc(50% - ${(cx*sc).toFixed(0)}px);top:${(fy-cy*sc).toFixed(0)}px">`}
 /* 본프로필 큰 사진이 칸을 빈틈없이 덮게 맞추기 */
 /* 맨 위 직업 그림 셋이 칸 위쪽까지 빈틈없이 덮게 */
@@ -315,7 +317,7 @@ function draw(){
   $("list").innerHTML=people.length?people.map(([n,w,l])=>{
     const top=tally(gs.filter(g=>g[1]===n),2)[0][0];
     return `<div class="row" role="button" tabindex="0" aria-haspopup="dialog" data-n="${esc(n)}">
-      <div class="art">${who(n,top)?`<div class="bl" style="background-image:url(${who(n,top)[0]})"></div>`:""}${art(top,150,68,40,24,who(n,top))}</div><div class="fade"></div>
+      <div class="art">${who(n,top)?`<div class="bl" style="background-image:url(${med(who(n,top)[0])})"></div>`:""}${art(top,150,68,40,24,who(n,top))}</div><div class="fade"></div>
       <div class="in">${ring(n)}<div class="nm"><b>${esc(n)}${SUBACC[n]?`<small class="sa">(${esc(SUBACC[n])})</small>`:""}</b><span>${ic(top)}${esc(top)}</span></div><span class="w">${w}<small>승</small></span></div>
       </div>`}).join("")
     :`<p class="empty">${q?"찾는 닉네임이 없어요.":"아직 기록이 없어요."}</p>`;
@@ -337,7 +339,6 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 const V=4;
 const PRE={};
 function preload(){[...new Set(A.map(r=>r[2]))].map(j=>pic(j)&&pic(j)[0]).concat(Object.values(SKIN).map(x=>x[0])).filter(Boolean).forEach(src=>{if(PRE[src])return;const im=new Image();im.src=src;PRE[src]=im.decode().catch(()=>{});})}
-preload();
 let opening=false;
 async function profile(n){
   if(opening)return;opening=true;
@@ -345,8 +346,8 @@ async function profile(n){
   const all=R.filter(r=>r[1]===n),gs=A.filter(g=>g[1]===n),jobs=tally(gs,2),top=jobs[0][0];
   const lastW=WEEKS[WEEKS.length-1],thisW=all.filter(r=>r[0]===lastW).length;
   const wm=Math.max(1,...WEEKS.map(w=>all.filter(r=>r[0]===w).length));
-  const bl=j=>{const k=JOBS.indexOf(j);return k<0?"":`<div class="bl" style="background-image:url(p/${k}.webp)"></div>`};
-  const big=`<div class="ph">${bl(top)}<div class="a">${art(top,560,300,68,105,who(n,top))}</div><div class="s"></div>
+  const bl=j=>{const k=JOBS.indexOf(j);return k<0?"":`<div class="bl" style="background-image:url(p/m/${k}.webp)"></div>`};
+  const big=`<div class="ph">${bl(top)}<div class="a">${art(top,560,300,68,105,who(n,top),true)}</div><div class="s"></div>
     <div class="t"><div class="nm" id="pfn">${esc(n)}</div><div class="sub">${ic(top)}주력 직업 ${esc(top)}</div>${PI.msg?`<div class="msg3">“${esc(PI.msg)}”</div>`:""}</div></div>`;
   const lo=L.filter(r=>r[1]===n),lc=(f)=>lo.filter(f).length,wl=(w,l)=>`${w}승`;
   const rpT=PI.rp?`<span class="rpn" style="color:${rpColor(PI.rp)}" title="${rpTier(PI.rp)}">${PI.rp.toLocaleString()}</span>${rkHTML(PI.rk)}`:`<span class="ur">UNRANKED</span>`;
@@ -379,11 +380,13 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closePf()});
     s.classList.toggle("shut",shut);h.setAttribute("aria-expanded",String(!shut));
     if(still)return;
     const to=shut?0:inn.scrollHeight;
-    const ease="cubic-bezier(.4,0,.2,1)",dur=Math.round(Math.min(480,Math.max(300,Math.abs(to-from)*2.6)));
+    /* 펼칠 때: 빨리 열리다 부드럽게 멈춤 / 접을 때: 살짝 머뭇이다 부드럽게 닫힘 */
+    const dur=Math.round(Math.min(620,Math.max(420,Math.abs(to-from)*4.2)));
+    const ease=shut?"cubic-bezier(.65,0,.35,1)":"cubic-bezier(.16,1,.3,1)";
     anims.push(w.animate([{height:from+"px"},{height:to+"px"}],{duration:dur,easing:ease}));
-    anims.push(inn.animate(shut?[{opacity:1,transform:"translateY(0)"},{opacity:0,transform:"translateY(-6px)"}]
-                                :[{opacity:0,transform:"translateY(-6px)"},{opacity:1,transform:"translateY(0)"}],
-      {duration:shut?dur*.6:dur*.8,delay:shut?0:dur*.2,easing:"ease-out",fill:"backwards"}));
+    anims.push(inn.animate(shut?[{opacity:1,transform:"translateY(0) scale(1)",filter:"blur(0)"},{opacity:0,transform:"translateY(-10px) scale(.985)",filter:"blur(2px)"}]
+                                :[{opacity:0,transform:"translateY(-10px) scale(.985)",filter:"blur(2px)"},{opacity:1,transform:"translateY(0) scale(1)",filter:"blur(0)"}],
+      {duration:shut?dur*.7:dur*.9,delay:shut?0:dur*.1,easing:shut?"cubic-bezier(.4,0,1,1)":"cubic-bezier(.16,1,.3,1)",fill:"backwards"}));
   })})();
 
 
@@ -457,11 +460,11 @@ cv.innerHTML=H;
   }
 })();
 /* 그림 미리 받기 */
-const srcs=[...new Set([...Object.values(SKIN).map(x=>x[0]),...A.map(g=>pic(g[2])&&pic(g[2])[0]).filter(Boolean),...JOBS.slice(0,0)])];
-let done=0;const bar=()=>{const b=document.getElementById("cvb"),g=document.getElementById("cvg");if(b)b.style.width=(done/srcs.length*100)+"%";if(g&&done>=srcs.length){ready=true;g.textContent="화면을 눌러 들어가기"}};
+const srcs=[...new Set([...Object.values(SKIN).map(x=>med(x[0])),...A.map(g=>pic(g[2])&&med(pic(g[2])[0])).filter(Boolean)])];
+let done=0;const bar=()=>{const b=document.getElementById("cvb"),g=document.getElementById("cvg");if(b)b.style.width=(done/srcs.length*100)+"%";if(done>=srcs.length&&!ready){ready=true;if(g)g.textContent="화면을 눌러 들어가기";setTimeout(preload,50)}};
 srcs.forEach(u=>{const x=new Image();x.src=u;(x.decode?x.decode():Promise.resolve()).catch(()=>{}).finally(()=>{done++;bar()})});bar();
 document.body.style.overflow="hidden";
-let ready=false;setTimeout(()=>{if(!ready){ready=true;const g=document.getElementById("cvg");if(g)g.textContent="화면을 눌러 들어가기"}},10000);
+let ready=false;setTimeout(()=>{if(!ready){ready=true;setTimeout(preload,50);const g=document.getElementById("cvg");if(g)g.textContent="화면을 눌러 들어가기"}},10000);
 const enter=()=>{if(!ready&&done<srcs.length)return;cv.classList.add("out");document.body.style.overflow="";setTimeout(()=>cv.remove(),520)};
 cv.addEventListener("click",enter);cv.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();enter()}});
 })();

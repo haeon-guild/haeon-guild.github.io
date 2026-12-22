@@ -113,6 +113,12 @@ window.scrollTo(0,0);
 addEventListener("load",()=>window.scrollTo(0,0));
 addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
+<script>
+/* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
+var BUILD="20261223014342";
+(function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD="20261223014342"]+)"/);
+  if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
+</script>
 </head>
 <body>
 <style>

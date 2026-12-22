@@ -99,8 +99,8 @@ html,.pf .sh,.chips{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-s
 .mrow{position:relative;height:126px;margin-bottom:10px;border-radius:12px;overflow:hidden;background:#1d1613}
 .mrow .ma{position:absolute;right:0;top:0;width:250px;height:126px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
 .mrow .ma img{position:absolute;max-width:none}
-.mrow .mt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:13px 16px;max-width:64%}
-.mtag{font:700 11px "Noto Sans KR";padding:1px 8px;border:1px solid;border-radius:4px;background:rgba(24,19,17,.6);margin-bottom:3px}
+.mrow .mt{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;padding:0 16px;max-width:64%}
+.mtag{font:700 12px "Noto Sans KR";margin-bottom:2px;text-shadow:0 0 6px #000,0 0 12px #000}
 .mn{font:22px "Black Han Sans","Noto Sans KR";letter-spacing:.3px;text-shadow:0 0 6px rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.5);white-space:nowrap}
 .mn .sa{font-size:12px;font-weight:500;color:var(--sub);margin-left:4px}
 .ms{font-size:12px;color:var(--sub);text-shadow:0 0 6px #000}
@@ -285,10 +285,9 @@ function drawMembers(){
   $("sum").innerHTML=`멤버 <b>${MEM.length}명</b>`;
   $("list").innerHTML=grp.map(([g,L])=>`<h3 class="mh">${g} <span>${L.length}</span></h3>`+L.map(([n,r,lv,fame,rp,rk,msg,sk,sub])=>`<div class="mrow">
     <div class="ma">${memImg(sk,62,46)}</div>
-    <div class="mt"><span class="mtag" style="color:${RC[r]};border-color:${RC[r]}">${esc(r.replace(" 운영진",""))}</span>
+    <div class="mt"><span class="mtag" style="color:${RC[r]}">${esc(r.replace(" 운영진",""))}</span>
     <b class="mn">${esc(n)}${sub?`<small class="sa">(${esc(sub)})</small>`:""}</b>
-    <span class="ms">Lv ${lv} · 명성 ${fame.toLocaleString()}</span>
-    <span class="ms">${rp?`<span style="color:${rpColor(rp)};font-weight:700">${rp.toLocaleString()}</span>${rkHTML(rk)}`:"UNRANKED"}</span></div></div>`).join("")).join("");
+</div></div>`).join("")).join("");
 }
 /* 랭크 점수 티어 색: 브론즈 <4500, 실버 4500+, 골드 6000+, 플래티넘 7500+, 마스터 9000+, 그랜드마스터 9500+ */
 const RPT=[[9500,"그랜드마스터","#b57cff"],[9000,"마스터","#5aa0ff"],[7500,"플래티넘","#e9f4f2"],[6000,"골드","#ffd45e"],[4500,"실버","#b9c2cc"],[0,"브론즈","#c98a5a"]];

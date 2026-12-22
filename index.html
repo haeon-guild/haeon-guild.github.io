@@ -257,6 +257,9 @@ function art(j,w,h,fs,fy,P){if(P===undefined)P=pic(j);if(!P)return"";const[src,c
   return `<img src="${src}" alt="" style="width:${(500*sc).toFixed(0)}px;left:calc(50% - ${(cx*sc).toFixed(0)}px);top:${(fy-cy*sc).toFixed(0)}px">`}
 /* 본프로필 큰 사진이 칸을 빈틈없이 덮게 맞추기 */
 /* 맨 위 직업 그림 셋이 칸 위쪽까지 빈틈없이 덮게 */
+/* 랭크 점수 티어 색: 브론즈 <4500, 실버 4500+, 골드 6000+, 플래티넘 7500+, 마스터 9000+, 그랜드마스터 9500+ */
+const RPT=[[9500,"그랜드마스터","#ff5c6a"],[9000,"마스터","#c48cff"],[7500,"플래티넘","#7fe0d0"],[6000,"골드","#ffd45e"],[4500,"실버","#d4dbe3"],[0,"브론즈","#c98a5a"]];
+const rpTier=rp=>RPT.find(x=>rp>=x[0])[1],rpColor=rp=>RPT.find(x=>rp>=x[0])[2];
 /* 랭크 순위 대우: 1000위 안부터 색과 반짝이 (위로 갈수록 반짝이 많아짐) */
 function rkHTML(rk){const tiers=[[10,"#ffffff",5],[50,"#ffd45e",4],[100,"#f0e8dc",3],[500,"#f0c090",2],[1000,"#d8b89a",1]];
   const t=tiers.find(x=>rk<=x[0]);if(!t)return `<small class="rk"> ${rk}위</small>`;
@@ -342,7 +345,7 @@ async function profile(n){
   const big=`<div class="ph">${bl(top)}<div class="a">${art(top,560,300,68,105,who(n,top))}</div><div class="s"></div>
     <div class="t"><div class="nm" id="pfn">${esc(n)}</div><div class="sub">${ic(top)}주력 직업 ${esc(top)}</div>${PI.msg?`<div class="msg3">“${esc(PI.msg)}”</div>`:""}</div></div>`;
   const lo=L.filter(r=>r[1]===n),lc=(f)=>lo.filter(f).length,wl=(w,l)=>`${w}승`;
-  const rpT=PI.rp?`${PI.rp.toLocaleString()}${rkHTML(PI.rk)}`:`<span class="ur">UNRANKED</span>`;
+  const rpT=PI.rp?`<span class="rpn" style="color:${rpColor(PI.rp)}" title="${rpTier(PI.rp)}">${PI.rp.toLocaleString()}</span>${rkHTML(PI.rk)}`:`<span class="ur">UNRANKED</span>`;
     const stats=`<div class="st"><div>시즌 누적<b>${wl(all.length,lo.length)}</b></div><div>이번 주<b>${wl(thisW,lc(r=>r[0]===lastW))}</b></div><div>랭크 점수<b>${rpT}</b></div></div>`;
   const jl=V===4||V===5?`<h3>${jobs[0][1]?"많이 이긴 직업":"플레이한 직업"}</h3><div class="faces">${jobs.slice(0,3).map(([j,c,d])=>`<div><div class="f">${bl(j)}${art(j,140,120,56,52)}</div>${ic(j)} ${esc(j)}<b>${wl(c,d)}</b></div>`).join("")}</div>`:"";
     const wm2=wm;

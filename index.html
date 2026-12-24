@@ -13,15 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261224222439" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261224222439" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261224222942" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261224222942" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261224222439) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261224222439) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261224222439) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261224222439) format("woff2");unicode-range:U+02DA;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261224222439) format("woff2");unicode-range:U+02DA;font-weight:600 900;font-display:swap}/*원래 글씨체에 없는 기호*/
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261224222439) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261224222942) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261224222942) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261224222942) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261224222942) format("woff2");unicode-range:U+02DA;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261224222942) format("woff2");unicode-range:U+02DA;font-weight:600 900;font-display:swap}/*원래 글씨체에 없는 기호*/
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261224222942) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
 .swapwrap{overflow:hidden}
 </style>
 <style>
@@ -126,7 +126,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261224222439";
+var BUILD="20261224222942";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -222,7 +222,6 @@ h1{font-size:44px;margin-top:6px}
 .pf .ph .a{position:absolute;inset:0}
 .pf .ph .a img,.pf .faces .f img{position:absolute;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
 .pf .ph .a img{-webkit-mask-image:none;mask-image:none}
-.pf .ph{cursor:pointer}.pf .ph .a.boom{animation:pfboom .35s cubic-bezier(.3,1.5,.5,1)}@keyframes pfboom{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}/*사진 눌렀을 때*/
 .pf .ph .a img{transition:opacity .45s ease}
 .pf .ph.ld .a{overflow:hidden}.pf .ph.ld .a::before{content:"";position:absolute;inset:-24px;background:var(--pv) center 20%/cover no-repeat;filter:blur(14px)}
 .pf .ph.ld .a img{opacity:0}
@@ -435,7 +434,6 @@ async function profile(n){
   if(opening)return;opening=true;
   const PI=PINFO[n]||{};
   const all=R.filter(r=>r[1]===n),gs=A.filter(g=>g[1]===n),jobs=tally(gs,2),top=jobs[0][0];
-  window.PFJOB=SKIN[n]?top:(winJob(n)||top);/*사진 누르면 나는 소리의 직업*/
   const lastW=WEEKS[WEEKS.length-1],thisW=all.filter(r=>r[0]===lastW).length;
   const wm=Math.max(1,...WEEKS.map(w=>all.filter(r=>r[0]===w).length));
   const bl=j=>{const k=JOBS.indexOf(j);return k<0?"":`<div class="bl" style="background-image:url(p/b/${k}.webp)"></div>`};
@@ -578,14 +576,5 @@ addEventListener("pointerdown",e=>{const t=e.target.closest(SEL);if(!t)return;cu
 const up=()=>{if(!cur)return;const t=cur;cur=null;setTimeout(()=>t.classList.remove("prs"),70)};
 addEventListener("pointerup",up,{passive:true});addEventListener("pointercancel",up,{passive:true});
 addEventListener("scroll",()=>{if(cur){cur.classList.remove("prs");cur=null}},{passive:true,capture:true})})();</script>
-<script>/*이스터에그: 본프로필 사진을 누르면 그 직업의 능력 소리*/(function(){
-const SND={"간호사":["effect_contact"],"건달":["effect_punch"],"경찰":["police_search"],"공무원":["sfx_inspector_skill_success_citizen","sfx_inspector_skill_success_not_citizen"],"과학자":["effect_scientist_recycle"],"군인":["elite_soldier_endure"],"기자":["effect_camera"],"대부":["sfx_godfather_contact","sfx_godfather_skill_success"],"도굴꾼":["effect_grave_robber"],"도둑":["thief","sfx_thief_skill_fail_soldier"],"마녀":["witch_spell"],"마담":["tempt"],"마술사":["effect_magician_trick"],"마피아":["effect_killed"],"비밀결사":["cabal_success","cabal_fail"],"사기꾼":["pretender_coin_doctor","pretender_coin_pretender"],"사립탐정":["effect_detective"],"성직자":["priest_revive"],"스파이":["spy_skill","spy_assassin"],"심리학자":["effect_mentalist_first","effect_mentalist_equal","effect_mentalist_different"],"연인":["effect_sacrifice"],"영매":["effect_shaman"],"예언자":["prophet"],"의사":["effect_doctor"],"자경단원":["sfx_vigilante_skill_success_daytime"],"점쟁이":["sfx_fortuneteller_skill_success"],"정치인":["effect_politician","elite_politician_reveal"],"짐승인간":["attack2_beastattack","effect_wolf"],"청부업자":["effect_hitman_contact","effect_hitman_success","sfx_hitman_skill_fail_soldier"],"최면술사":["effect_hypnotist_skilltouch_day","effect_hypnotist_skilltouch_night"],"테러리스트":["terrorist_kill","elite_terroist_bomb"],"파파라치":["effect_camera"],"판사":["judge"],"해커":["hacking_try","hacking_success","hacking_fail"],"형사":["police_search"]};let cur=null,last="";
-document.addEventListener("click",e=>{const ph=e.target.closest("#pfs .ph");if(!ph)return;const a=ph.querySelector(".a");if(!a)return;const L=SND[window.PFJOB];if(!L)return;
-  let f=L[Math.floor(Math.random()*L.length)];if(L.length>1&&f===last)f=L[(L.indexOf(f)+1)%L.length];last=f;
-  try{if(cur){cur.pause();cur.currentTime=0}cur=new Audio("snd/"+f+".mp3");cur.volume=.8;cur.play().catch(()=>{})}catch(_){}
-  a.classList.remove("boom");void a.offsetWidth;a.classList.add("boom")});
-const stop=()=>{if(cur){cur.pause();cur=null}};document.addEventListener("pfclose",stop);
-new MutationObserver(()=>{const pf=document.getElementById("pf");if(pf&&!pf.classList.contains("on"))stop()}).observe(document.getElementById("pf"),{attributes:true,attributeFilter:["class"]});
-})();</script>
 </body>
 </html>

@@ -13,15 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261224215612" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261224215612" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261224220337" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261224220337" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261224215612) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261224215612) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261224215612) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261224215612) format("woff2");unicode-range:U+02DA;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261224215612) format("woff2");unicode-range:U+02DA;font-weight:600 900;font-display:swap}/*원래 글씨체에 없는 기호*/
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261224215612) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261224220337) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261224220337) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261224220337) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261224220337) format("woff2");unicode-range:U+02DA;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261224220337) format("woff2");unicode-range:U+02DA;font-weight:600 900;font-display:swap}/*원래 글씨체에 없는 기호*/
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261224220337) format("woff2");unicode-range:U+B657,U+C012;font-display:swap}/*채움*/
 .swapwrap{overflow:hidden}
 </style>
 <style>
@@ -124,7 +124,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261224215612";
+var BUILD="20261224220337";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -341,12 +341,19 @@ addEventListener("resize",()=>coverArts());
 (function(){const fit=()=>{const t=document.querySelector(".tabs"),w=document.querySelector(".wrap");if(!t||!w)return;const h=Math.round(t.getBoundingClientRect().top-w.getBoundingClientRect().top);if(h>0&&w.style.getPropertyValue("--ah")!==h+"px"){w.style.setProperty("--ah",h+"px");coverArts()}};
   if(window.ResizeObserver){const ro=new ResizeObserver(fit);addEventListener("DOMContentLoaded",()=>{const g=document.getElementById("gj8");g&&ro.observe(g);fit()})}
   addEventListener("load",fit);addEventListener("resize",fit);setTimeout(fit,0)})();
+const OPQ=window.OPQ={"0":[0.096,0.052,0.077,0.053],"1":[0.053,0.053,0.074,0.064],"2":[0.186,0.08,0.086,0.086],"3":[0.224,0.153,0.157,0.141],"5":[0.077,0.013,0.031,0.038],"6":[0.067,0.172,0.028,0.024],"7":[0.073,0.212,0.007,0.123],"9":[0.063,0.002,0.034,0.016],"10":[0.234,0.109,0.028,0.028],"12":[0.067,0.014,0.029,0.012],"13":[0.172,0.028,0.049,0.014],"14":[0.195,0.118,0.029,0.084],"15":[0.096,0.039,0.037,0.04],"16":[0.181,0.136,0.041,0.056],"17":[0.043,0.0,0.023,0.001],"18":[0.147,0.063,0.093,0.069],"19":[0.059,0.1,0.042,0.039],"20":[0.064,0.002,0.026,0.006],"21":[0.088,0.021,0.04,0.058],"23":[0.2,0.132,0.046,0.12],"24":[0.184,0.0,0.042,0.033],"25":[0.07,0.004,0.028,0.02],"26":[0.082,0.028,0.033,0.031],"28":[0.15,0.003,0.046,0.002],"29":[0.081,0.052,0.04,0.042]};/*스킨마다 투명 테두리 비율 [위,오른,아래,왼] — 이 안쪽이 상자를 꽉 채우게*/
 function coverPh(now){const img=document.querySelector("#pfs .ph .a img");if(!img)return;
   const go=()=>{img.style.transform="";const b=img.closest(".a").getBoundingClientRect();if(!b.width)return;
     const r=img.getBoundingClientRect();let W=r.width,H=W*1.2,L=r.left-b.left,T=r.top-b.top;
-    const k=Math.max(1,(b.width+2)/W,(b.height+2)/H);
-    if(k>1){const cx=b.width/2,cy=Math.min(b.height/2,T+H*0.25);L=cx-(cx-L)*k;T=cy-(cy-T)*k;W*=k;H*=k}
-    L=Math.min(0,Math.max(L,b.width-W));T=Math.min(0,Math.max(T,b.height-H));
+    const mm=(img.currentSrc||img.src).match(/\/s\/(?:[a-z]\/)?(\d+)\./),[it,ir,ib,il]=(mm&&OPQ[mm[1]])||[0,0,0,0];
+    const F=mm&&Object.values(SKIN).find(v=>v&&v[0]==="s/"+mm[1]+".webp");/*얼굴 위치 [가로,세로,크기] (가로 500 기준)*/
+    const fx=()=>L+(F?F[1]:250)/500*W,fy=()=>T+(F?F[2]:150)/500*W,fr=()=>(F?F[3]:80)/500*W*0.75;
+    const k=Math.max(1,(b.width+2)/(W*(1-il-ir)),(b.height+2)/(H*(1-it-ib)));
+    if(k>1){const cx=fx(),cy=fy();L=cx-(cx-L)*k;T=cy-(cy-T)*k;W*=k;H*=k}/*얼굴을 중심으로 확대*/
+    L=Math.min(-il*W,Math.max(L,b.width-W*(1-ir)));T=Math.min(-it*H,Math.max(T,b.height-H*(1-ib)));
+    /*얼굴이 먼저: 그래도 얼굴이 위·옆으로 잘리면 얼굴이 들어오게 옮김*/
+    if(fy()-fr()*1.25<0)T+=-(fy()-fr()*1.25);
+    if(fx()-fr()<0)L+=-(fx()-fr());else if(fx()+fr()>b.width)L-=fx()+fr()-b.width;
     img.style.width=W.toFixed(1)+"px";img.style.left=L.toFixed(1)+"px";img.style.top=T.toFixed(1)+"px"};
   now?go():requestAnimationFrame(go)}
 addEventListener("resize",()=>coverPh());
@@ -359,7 +366,7 @@ function tally(gs,key){const m=new Map;gs.forEach(g=>{const o=m.get(g[key])||[0,
 /* 출석: 하루에 한 판 이상 하면 그날 출석. 이번 주 4일을 채우면 원이 다 차고 초록이 됨 */
 const NEED=4;
 function ring(n){const c=new Set(A.filter(g=>g[1]===n&&g[0]===WEEKS[WEEKS.length-1]).map(g=>g[4])).size,p=Math.min(c/NEED,1),ok=c>=NEED;
-  return `<svg class="ring" width="14" height="14" viewBox="0 0 36 36" role="img" aria-label="이번 주 출석 ${c}/${NEED}일${ok?", 채움":""}"><title>이번 주 출석 ${c}/${NEED}일</title><circle cx="18" cy="18" r="14" fill="none" stroke="#4a403b" stroke-width="7"/>${c?`<circle cx="18" cy="18" r="14" fill="none" stroke="${ok?"#58c98b":"var(--acc)"}" stroke-width="7" stroke-dasharray="${p*87.96} 87.96" transform="rotate(-90 18 18)"/>`:""}</svg>`}
+  return `<svg class="ring" width="14" height="14" viewBox="0 0 36 36" role="img" aria-label="이번 주 출석 ${c}일${ok?", 채움":""}"><title>이번 주 출석 ${c}일 (조건 ${NEED}일)</title><circle cx="18" cy="18" r="14" fill="none" stroke="#4a403b" stroke-width="7"/>${c?`<circle cx="18" cy="18" r="14" fill="none" stroke="${ok?"#58c98b":"var(--acc)"}" stroke-width="7" stroke-dasharray="${p*87.96} 87.96" transform="rotate(-90 18 18)"/>`:""}${c>NEED?`<circle cx="18" cy="18" r="14" fill="none" stroke="#ff4d5e" stroke-width="7" stroke-dasharray="${Math.min((c-NEED)/3,1)*87.96} 87.96" transform="rotate(-90 18 18)"/>`:""}</svg>`}/*4일 넘으면 빨강이 3칸으로 7일까지*/
 /* 게임 프로필에서 옮긴 랭크 점수와 한 줄 소개 (삿걋·대도각참·맞춤법제발 12월 23일, 나머지 12월 22일 캡처 기준) */
 const PINFO={"바쑈":{rp:4377,rk:741,msg:""},"엔믹스":{rp:4979,rk:695,msg:"いつから鏡花水月を遣っていないと錯覚していた？"},"CJ":{rp:4629,rk:1544,msg:""},"맞춤법제발":{rp:5396,rk:173,msg:"(*´ω`*) ♡"},"대도각참":{rp:4470,rk:2045,msg:"시즌19!!!!!"},"삿걋":{rp:3928,rk:3628,msg:"1분 내 누락 접, 같종은 15일 미만 회재, 15일 이상 고엽으로 반사, 우꽉은 먹음"},"카라향":{rp:4029,rk:3378,msg:"손수건 따면 접음"},"실인아":{rp:null,msg:"*.° ˚ .*:..。..。.:*. .*:..。..。.:*.° ˚.*"},"플레이시크":{rp:4673,rk:1410,msg:"너만이 나의 음악이었던 거야 에이미"}};
 const SUBACC={"엔믹스":"우체국","실인아":"이우이잉","청월":"보영"};

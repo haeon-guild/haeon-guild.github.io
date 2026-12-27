@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 주 이미지 시안</title>
+<style>
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2) format("woff2");font-weight:100 599}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2) format("woff2");font-weight:600 900}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2) format("woff2")}
+body{margin:0;background:#181311;color:#f0e8dc;font-family:"Noto Sans KR",sans-serif}
+h1{font:400 26px "Black Han Sans";margin:20px 16px 4px}
+p.d{margin:0 16px 18px;color:#96887c;font-size:14px;line-height:1.6}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 14px;padding:0 16px 30px}
+.c b{display:block;font:400 22px "Black Han Sans";margin-bottom:2px}
+.c span{display:block;color:#96887c;font-size:12.5px;margin-bottom:8px;min-height:36px;line-height:1.45}
+canvas{width:100%;height:auto;border-radius:10px;display:block;background:#000}
+h2{font:400 22px "Black Han Sans";margin:10px 16px 4px}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding:6px 16px 60px}
+.bx b{font:400 20px "Black Han Sans"}
+.mock{margin-top:8px;background:#181311;border:1px solid #3e322c;border-radius:10px;padding:14px 14px 10px;font-size:13px}
+.tb{display:flex;gap:18px;color:#96887c;font-weight:700;border-bottom:1px solid #3e322c;padding-bottom:8px}
+.tb i{font-style:normal}.tb .on{color:#f0e8dc;box-shadow:0 10px 0 -8px #f0a060}
+.sm{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:#f0e8dc}
+.sm small{color:#96887c}
+.row{height:38px;margin-top:10px;border-radius:6px;background:linear-gradient(90deg,#241c19,#2e2420)}
+.b1{background:none;border:1px solid #3e322c;color:#f0e8dc;border-radius:99px;padding:5px 12px;font:700 12.5px "Noto Sans KR"}
+.b2{background:#f0a060;border:0;color:#241309;border-radius:99px;padding:6px 13px;font:700 12.5px "Noto Sans KR"}
+.b3{background:none;border:0;color:#f0a060;font:700 12.5px "Noto Sans KR";padding:4px 0}
+.b4{width:34px;height:34px;border-radius:50%;background:#241c19;border:1px solid #3e322c;display:grid;place-items:center}
+.b5{display:block;width:100%;margin-top:14px;background:#241c19;border:1px solid #3e322c;color:#f0e8dc;border-radius:10px;padding:11px;font:700 14px "Noto Sans KR"}
+.fab{position:relative;height:60px}.fab button{position:absolute;right:0;bottom:0;background:#f0a060;border:0;color:#241309;border-radius:16px;padding:12px 16px;font:700 13.5px "Noto Sans KR";box-shadow:0 6px 18px #0008}
+</style></head><body>
+<h1>한 주 이미지 시안 10개</h1>
+<p class="d">지금 사이트의 이번 주(12월 4주차) 실제 기록으로 그렸어요. 크기는 1080×1920 세로예요. 0승인 사람은 빠져요. 마음에 드는 번호와, 아래 버튼 자리 번호를 골라 주세요.</p>
+<div class="g" id="g"></div>
+<h2>버튼 자리·모양 6개</h2>
+<p class="d">누르면 위에서 고른 이미지가 바로 저장돼요. 휴대폰에서는 공유 창(카톡으로 보내기·사진에 저장)이 떠요.</p>
+<div class="bg">
+ <div class="bx"><b>가</b> 이번 주 합계 줄 오른쪽, 테두리만 있는 작은 알약 버튼
+  <div class="mock"><div class="tb"><i class="on">이번 주</i><i>월별</i><i>시즌 누적</i><i>멤버</i></div><div class="sm"><span>이번 주 <b>26승</b></span><button class="b1">이미지 저장</button></div><div class="row"></div><div class="row"></div></div></div>
+ <div class="bx"><b>나</b> 같은 자리, 주황으로 채운 알약 버튼
+  <div class="mock"><div class="tb"><i class="on">이번 주</i><i>월별</i><i>시즌 누적</i><i>멤버</i></div><div class="sm"><span>이번 주 <b>26승</b></span><button class="b2">이미지 저장</button></div><div class="row"></div><div class="row"></div></div></div>
+ <div class="bx"><b>다</b> 같은 자리, 테두리 없이 주황 글씨만
+  <div class="mock"><div class="tb"><i class="on">이번 주</i><i>월별</i><i>시즌 누적</i><i>멤버</i></div><div class="sm"><span>이번 주 <b>26승</b></span><button class="b3">이미지로 저장 ↓</button></div><div class="row"></div><div class="row"></div></div></div>
+ <div class="bx"><b>라</b> 같은 자리, 동그란 아이콘 버튼
+  <div class="mock"><div class="tb"><i class="on">이번 주</i><i>월별</i><i>시즌 누적</i><i>멤버</i></div><div class="sm"><span>이번 주 <b>26승</b></span><span class="b4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f0e8dc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></div><div class="row"></div><div class="row"></div></div></div>
+ <div class="bx"><b>마</b> 이번 주 목록 맨 아래에 넓은 버튼
+  <div class="mock"><div class="tb"><i class="on">이번 주</i><i>월별</i><i>시즌 누적</i><i>멤버</i></div><div class="row"></div><div class="row"></div><button class="b5">이번 주 이미지 저장</button></div></div>
+ <div class="bx"><b>바</b> 오른쪽 아래에 떠 있는 버튼 (이번 주 탭에서만)
+  <div class="mock"><div class="tb"><i class="on">이번 주</i><i>월별</i><i>시즌 누적</i><i>멤버</i></div><div class="row"></div><div class="fab"><button>↓ 이미지</button></div></div></div>
+</div>
+<iframe id="fr" src="index.html" style="position:absolute;width:420px;height:800px;left:-9999px;top:0"></iframe>
+<script>
+const W=1080,H=1920;
+const C={bg:"#181311",panel:"#241c19",ink:"#f0e8dc",sub:"#96887c",acc:"#f0a060",line:"#3e322c",maf:"#c4483c",cit:"#6084be"};
+const V=[
+ ["1","사이트 그대로","위에 마피아 그림, 아래로 똑같은 줄. 줄마다 그 사람 그림이 오른쪽에 은은하게.",{hero:1,rowArt:1}],
+ ["2","1번 + 출석 고리","이름 옆에 이번 주 출석 고리(4일 채우면 초록, 넘치면 빨강 덧칠).",{hero:1,rowArt:1,ring:1}],
+ ["3","그림 없이 큰 글씨","바탕 그림 없이 글씨만 크게. 카톡 작은 화면에서 가장 잘 읽혀요.",{big:1}],
+ ["4","한 장 배경","마피아 그림을 전체 배경으로 어둡게 깔고, 글씨 뒤만 살짝 더 어둡게.",{full:1}],
+ ["5","주력 직업 표시","이름 밑에 이번 주 가장 많이 이긴 직업 아이콘과 이름.",{hero:1,rowArt:1,job:1}],
+ ["6","얇은 막대","승 수만큼 이름 밑에 얇은 선이 길어져요.",{hero:1,bar:1}],
+ ["7","밝은 바탕","크림색 바탕에 진한 글씨. 사이트와 반대 분위기.",{light:1,job:1}],
+ ["8","얼굴 동그라미","이름 왼쪽에 그 사람 그림 얼굴을 동그랗게. 세로선은 유지.",{hero:1,face:1}],
+ ["9","날짜별 승 + 목록","위에 날짜별 승 수 작은 막대, 아래 목록.",{daily:1,rowArt:1}],
+ ["10","옛 포스터 규칙","1번 모양에 옛 포스터 규칙 적용: 5승 미만은 승 수 없이 이름만.",{hero:1,rowArt:1,rule5:1}],
+];
+const imgs={};function load(u){if(!imgs[u])imgs[u]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});return imgs[u]}
+function cover(x,img,P,X,Y,w,h,fx){ // P=[src,cx,cy,s] 500×600 기준, 얼굴이 들어오게
+  const iw=img.width,ih=img.height,k=Math.max(w/iw,h/ih),dw=iw*k,dh=ih*k;
+  const cx=(P?P[1]:250)/500*dw,cy=(P?P[2]:150)/500*dw;
+  let L=X+w*(fx??.5)-cx,T=Y+h*.42-cy;L=Math.min(X,Math.max(L,X+w-dw));T=Math.min(Y,Math.max(T,Y+h-dh));
+  x.drawImage(img,L,T,dw,dh)}
+function txt(x,s,X,Y,font,col,al,thick){x.font=font;x.textAlign=al||"left";x.fillStyle=col;if(thick){x.lineWidth=thick;x.strokeStyle=col;x.lineJoin="round";x.strokeText(s,X,Y)}x.fillText(s,X,Y)}
+function halo(x,on){x.shadowColor=on?"rgba(0,0,0,.75)":"transparent";x.shadowBlur=on?18:0}
+async function draw(cv,o,D){
+  const x=cv.getContext("2d");const light=o.light;const ink=light?"#2a1f1a":C.ink,sub=light?"#7a6a5e":C.sub,line=light?"#d9cbbb":C.line;
+  x.fillStyle=light?"#f4ece1":C.bg;x.fillRect(0,0,W,H);
+  let top=0;
+  if(o.full){const im=await load(D.hero[0]);if(im){x.save();x.globalAlpha=.55;cover(x,im,D.hero,0,0,W,H,.62);x.restore()}
+    const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,"rgba(24,19,17,.92)");g.addColorStop(.75,"rgba(24,19,17,.55)");g.addColorStop(1,"rgba(24,19,17,.25)");x.fillStyle=g;x.fillRect(0,0,W,H)}
+  if(o.hero){top=560;const im=await load(D.hero[0]);if(im){cover(x,im,D.hero,0,0,W,top,.62)}
+    const g=x.createLinearGradient(0,top*.35,0,top);g.addColorStop(0,"rgba(24,19,17,0)");g.addColorStop(1,C.bg);x.fillStyle=g;x.fillRect(0,0,W,top);
+    const g2=x.createLinearGradient(0,0,W*.7,0);g2.addColorStop(0,"rgba(24,19,17,.7)");g2.addColorStop(1,"rgba(24,19,17,0)");x.fillStyle=g2;x.fillRect(0,0,W,top)}
+  // 머리 글씨
+  const hx=72;halo(x,o.full||o.hero);
+  if(o.big){txt(x,"시즌19 해온 길드랭크",hx,150,"700 40px 'Noto Sans KR'",sub);txt(x,D.wk,hx,262,"400 104px 'Black Han Sans'",ink,"left",3);
+    txt(x,D.range,hx,330,"500 36px 'Noto Sans KR'",sub);txt(x,D.tot+"승",W-hx,262,"400 104px 'Black Han Sans'",C.acc,"right",3);txt(x,D.n+"명 참여",W-hx,330,"500 36px 'Noto Sans KR'",sub,"right");top=400}
+  else if(o.daily){txt(x,"시즌19 해온",hx,140,"700 40px 'Noto Sans KR'",sub);txt(x,D.wk+"  "+D.tot+"승",hx,236,"400 88px 'Black Han Sans'",ink,"left",3);txt(x,D.range+" · "+D.n+"명",hx,298,"500 34px 'Noto Sans KR'",sub);
+    const ds=D.days,mx=Math.max(...ds.map(d=>d[1]),1),bw=(W-hx*2)/ds.length;
+    ds.forEach(([d,v],i)=>{const bh=150*v/mx,X=hx+i*bw+bw*.22,w=bw*.56;x.fillStyle=v?C.acc:line;x.beginPath();x.roundRect(X,520-bh-(v?0:6),w,v?bh:6,10);x.fill();
+      txt(x,v+"",X+w/2,520-bh-18,"400 40px 'Black Han Sans'",v?ink:sub,"center");txt(x,d,X+w/2,566,"500 28px 'Noto Sans KR'",sub,"center")});top=620}
+  else{const y0=o.hero?top-150:170;txt(x,"시즌19 해온 길드랭크",hx,y0,"700 38px 'Noto Sans KR'",o.hero?C.ink:sub);
+    txt(x,D.wk,hx,y0+100,"400 96px 'Black Han Sans'",o.hero?C.ink:ink,"left",3);
+    txt(x,D.tot+"승",W-hx,y0+100,"400 96px 'Black Han Sans'",C.acc,"right",3);
+    txt(x,D.range,hx,y0+150,"500 32px 'Noto Sans KR'",o.hero?"#cbbdb0":sub);txt(x,D.n+"명 참여",W-hx,y0+150,"500 32px 'Noto Sans KR'",o.hero?"#cbbdb0":sub,"right");
+    if(!o.hero)top=y0+220;else top+=30}
+  halo(x,false);
+  // 목록
+  const bot=H-110,n=D.rows.length,rh=Math.min(o.big?150:140,(bot-top)/n);
+  for(let i=0;i<n;i++){const r=D.rows[i],Y=top+i*rh;
+    if(o.rowArt&&r.P){const im=await load(r.P[0].replace(/^(s|p)\//,"$1/h/"));if(im){x.save();x.beginPath();x.rect(W*.42,Y+6,W*.58-40,rh-12);x.clip();x.globalAlpha=.42;cover(x,im,r.P,W*.42,Y+6,W*.58-40,rh-12,.5);x.restore();
+      const g=x.createLinearGradient(W*.42,0,W-40,0);g.addColorStop(0,C.bg);g.addColorStop(.45,"rgba(24,19,17,.35)");g.addColorStop(1,"rgba(24,19,17,.75)");x.fillStyle=g;x.fillRect(W*.42,Y+6,W*.58-40,rh-12)}}
+    if(o.full){halo(x,true)}
+    let nx=hx+30;
+    x.fillStyle=o.rule5||1?(light?"#c9b8a6":"#5a4a40"):C.acc;x.fillRect(hx,Y+rh*.26,6,rh*.48); // 세로선
+    if(o.face&&r.P){const im=await load(r.P[0].replace(/^(s|p)\//,"$1/m/"));const R=rh*.36,cxp=hx+30+R,cyp=Y+rh/2;if(im){x.save();x.beginPath();x.arc(cxp,cyp,R,0,7);x.clip();
+      const iw=im.width,k=(R*2*500/((r.P[3]||80)*2.1))/iw,dw=iw*k,dh=im.height*k;x.drawImage(im,cxp-r.P[1]/500*dw,cyp-r.P[2]/500*dw,dw,dh);x.restore()}nx=cxp+R+28}
+    const big=o.big?66:58,ny=Y+rh/2+(o.job||o.bar?-4:big*.36);
+    txt(x,r.n,nx,ny,`400 ${big}px 'Black Han Sans'`,ink,"left",2);
+    if(r.sub){const w=x.measureText(r.n).width;txt(x,"("+r.sub+")",nx+w+16,ny,"500 30px 'Noto Sans KR'",sub)}
+    if(o.ring){const w=x.measureText(r.n).width+(r.sub?x.measureText("("+r.sub+")").width+30:0);x.font=`400 ${big}px 'Black Han Sans'`;const nw=x.measureText(r.n).width+(r.sub?150:0);
+      const cx0=nx+nw+44,cy0=ny-big*.36,RR=20,c=r.days,p=Math.min(c/4,1);x.lineWidth=8;x.strokeStyle=line;x.beginPath();x.arc(cx0,cy0,RR,0,7);x.stroke();
+      x.strokeStyle=c>=4?"#6fbf73":C.acc;x.beginPath();x.arc(cx0,cy0,RR,-Math.PI/2,-Math.PI/2+p*Math.PI*2);x.stroke();
+      if(c>4){x.strokeStyle=C.maf;x.beginPath();x.arc(cx0,cy0,RR,-Math.PI/2,-Math.PI/2+Math.min((c-4)/3,1)*Math.PI*2);x.stroke()}}
+    if(o.job&&r.job){const ic=await load("i/"+D.ji(r.job)+".png");const iy=ny+26,col=D.maf(r.job)?C.maf:C.cit;
+      if(ic){const t=document.createElement("canvas");t.width=t.height=64;const tx=t.getContext("2d");tx.drawImage(ic,0,0,64,64);tx.globalCompositeOperation="source-in";tx.fillStyle=col;tx.fillRect(0,0,64,64);x.drawImage(t,nx,iy,36,36)}
+      txt(x,r.job,nx+48,iy+30,"500 30px 'Noto Sans KR'",sub)}
+    if(o.bar){const bw=(W-nx-hx-200)*r.w/D.max;x.fillStyle=C.acc;x.beginPath();x.roundRect(nx,ny+26,Math.max(bw,10),10,5);x.fill()}
+    if(!(o.rule5&&r.w<5)){txt(x,r.w+"",W-hx-64,Y+rh/2+big*.36,`400 ${big+6}px 'Black Han Sans'`,i===0&&false?C.acc:ink,"right",2);txt(x,"승",W-hx,Y+rh/2+big*.36,"700 36px 'Noto Sans KR'",sub,"right")}
+    halo(x,false);
+    if(i<n-1&&!o.rowArt){x.fillStyle=line;x.fillRect(hx,Y+rh-1,W-hx*2,2)}
+  }
+  txt(x,"haeon-guild.github.io",W/2,H-56,"500 30px 'Noto Sans KR'",sub,"center");
+}
+document.getElementById("fr").onload=async()=>{
+  const w=document.getElementById("fr").contentWindow;for(let t=0;t<60;t++){try{if(!w.HGD)throw 0;break}catch(e){await new Promise(r=>setTimeout(r,250))}}
+  const H_=w.HGD,wk=H_.WEEKS[H_.WEEKS.length-1],A=H_.A,SUB=H_.SUBACC;
+  const G=A.filter(g=>g[0]===wk),wins={},jobs={},days={},dw={};
+  G.forEach(g=>{days[g[1]]=days[g[1]]||new Set();days[g[1]].add(g[4]);if(g[3]){wins[g[1]]=(wins[g[1]]||0)+1;jobs[g[1]]=jobs[g[1]]||{};jobs[g[1]][g[2]]=(jobs[g[1]][g[2]]||0)+1;dw[g[4]]=(dw[g[4]]||0)+1}else dw[g[4]]=dw[g[4]]||0});
+  const rows=Object.keys(wins).map(n=>{const job=Object.entries(jobs[n]).sort((a,b)=>b[1]-a[1])[0][0];return{n,w:wins[n],job,days:days[n].size,sub:SUB[n],P:H_.who(n,job),g:G.filter(g=>g[1]===n).length}})
+    .sort((a,b)=>b.w-a.w||b.days-a.days||b.g-a.g);
+  const ds=Object.keys(dw).sort((a,b)=>{const k=s=>{const[m,d]=s.split("/").map(Number);return(m<6?m+12:m)*100+d};return k(a)-k(b)});
+  const D={wk,rows,tot:rows.reduce((a,r)=>a+r.w,0),n:Object.keys(days).filter(n=>wins[n]).length,max:Math.max(...rows.map(r=>r.w)),
+    range:ds.length?ds[0]+" ~ "+ds[ds.length-1]:"",days:ds.map(d=>[d,dw[d]]),hero:H_.pic("마피아").map((v,i)=>i?v:v.replace("p/","p/x/")),
+    ji:j=>H_.JOBS.indexOf(j),maf:j=>H_.MAF.has(j)};
+  await document.fonts.load("400 60px 'Black Han Sans'");await document.fonts.load("700 30px 'Noto Sans KR'");await document.fonts.load("500 30px 'Noto Sans KR'");
+  const g=document.getElementById("g");
+  for(const [k,t,d,o] of V){const c=document.createElement("div");c.className="c";c.innerHTML=`<b>${k}. ${t}</b><span>${d}</span>`;const cv=document.createElement("canvas");cv.width=W;cv.height=H;c.appendChild(cv);g.appendChild(c);await draw(cv,o,D)}
+};
+</script></body></html>

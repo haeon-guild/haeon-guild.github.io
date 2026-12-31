@@ -13,15 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20261231160919" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20261231160919" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20261231171141" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20261231171141" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261231160919) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261231160919) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261231160919) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/sym2.woff2?v=20261231160919) format("woff2");unicode-range:U+2727;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym2.woff2?v=20261231160919) format("woff2");unicode-range:U+2727;font-weight:600 900;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261231160919) format("woff2");unicode-range:U+02DA;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261231160919) format("woff2");unicode-range:U+02DA;font-weight:600 900;font-display:swap}/*원래 글씨체에 없는 기호*/
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261231160919) format("woff2");unicode-range:U+B657,U+B9E2,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20261231171141) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20261231171141) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20261231171141) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/sym2.woff2?v=20261231171141) format("woff2");unicode-range:U+2727;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym2.woff2?v=20261231171141) format("woff2");unicode-range:U+2727;font-weight:600 900;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261231171141) format("woff2");unicode-range:U+02DA;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20261231171141) format("woff2");unicode-range:U+02DA;font-weight:600 900;font-display:swap}/*원래 글씨체에 없는 기호*/
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20261231171141) format("woff2");unicode-range:U+B657,U+B9E2,U+C012;font-display:swap}/*채움*/
 .swapwrap{overflow:hidden}
 </style>
 <style>
@@ -127,7 +127,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20261231160919";
+var BUILD="20261231171141";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -385,7 +385,7 @@ const NEED=4;
 function ring(n){const c=new Set(A.filter(g=>g[1]===n&&g[0]===WEEKS[WEEKS.length-1]).map(g=>g[4])).size,p=Math.min(c/NEED,1),ok=c>=NEED;
   return `<svg class="ring" width="14" height="14" viewBox="0 0 36 36" role="img" aria-label="이번 주 출석 ${c}일${ok?", 채움":""}"><title>이번 주 출석 ${c}일 (조건 ${NEED}일)</title><circle cx="18" cy="18" r="14" fill="none" stroke="#4a403b" stroke-width="7"/>${c?`<circle cx="18" cy="18" r="14" fill="none" stroke="${ok?"#58c98b":"var(--acc)"}" stroke-width="7" stroke-dasharray="${p*87.96} 87.96" transform="rotate(-90 18 18)"/>`:""}${c>NEED?`<circle cx="18" cy="18" r="14" fill="none" stroke="#ff4d5e" stroke-width="7" stroke-dasharray="${Math.min((c-NEED)/3,1)*87.96} 87.96" transform="rotate(-90 18 18)"/>`:""}</svg>`}/*4일 넘으면 빨강이 3칸으로 7일까지*/
 /* 게임 프로필에서 옮긴 랭크 점수와 한 줄 소개 (삿걋·대도각참·맞춤법제발 12월 23일, 나머지 12월 22일 캡처 기준) */
-const RPH={"바쑈":{"12/22":4377},"CJ":{"12/22":4587,"12/23":4700,"12/24":4629,"12/25":4922,"12/26":5061,"12/27":4702,"12/28":4945,"12/29":4324,"12/31":4515},"맞춤법제발":{"12/22":5338,"12/23":5169,"12/24":5396,"12/25":5395,"12/27":5744,"12/28":5785,"12/29":6103,"12/31":6036},"대도각참":{"12/22":4506,"12/23":4280,"12/24":4470,"12/25":4988,"12/26":5181,"12/28":4812},"삿걋":{"12/22":4013,"12/23":3926,"12/24":3928,"12/25":3972,"12/31":4067},"엔믹스":{"12/23":4929,"12/24":4979,"12/25":4989,"12/26":4873,"12/27":4787,"12/28":4899,"12/29":4874,"12/31":5168},"카라향":{"12/24":4029,"12/25":4143,"12/26":4148,"12/27":4143,"12/31":4302},"플레이시크":{"12/24":4673,"12/25":4407,"12/26":3879,"12/27":4033,"12/28":4191,"12/31":3827},"l암흑l":{"12/27":4977},"뙗쀒":{"12/27":4501},"무덤위":{"12/27":5064},"악마의재능":{"12/27":4551},"테토군인":{"12/27":4025,"12/29":3931,"12/31":3877},"나는야민지이":{"12/27":3158}};/*랭크기록*/
+const RPH={"바쑈":{"12/22":4377},"CJ":{"12/22":4587,"12/23":4700,"12/24":4629,"12/25":4922,"12/26":5061,"12/27":4702,"12/28":4945,"12/29":4324,"12/30":4515},"맞춤법제발":{"12/22":5338,"12/23":5169,"12/24":5396,"12/25":5395,"12/27":5744,"12/28":5785,"12/29":6103,"12/30":6036},"대도각참":{"12/22":4506,"12/23":4280,"12/24":4470,"12/25":4988,"12/26":5181,"12/28":4812},"삿걋":{"12/22":4013,"12/23":3926,"12/24":3928,"12/25":3972,"12/30":4067},"엔믹스":{"12/23":4929,"12/24":4979,"12/25":4989,"12/26":4873,"12/27":4787,"12/28":4899,"12/29":4874,"12/30":5168},"카라향":{"12/24":4029,"12/25":4143,"12/26":4148,"12/27":4143,"12/30":4302},"플레이시크":{"12/24":4673,"12/25":4407,"12/26":3879,"12/27":4033,"12/28":4191,"12/30":3827},"l암흑l":{"12/27":4977},"뙗쀒":{"12/27":4501},"무덤위":{"12/27":5064},"악마의재능":{"12/27":4551},"테토군인":{"12/27":4025,"12/29":3931,"12/30":3877},"나는야민지이":{"12/27":3158}};/*랭크기록*/
 const PINFO={"바쑈":{rp:4377,rk:741,msg:""},"엔믹스":{rp:5168,rk:1463,msg:"돌아와"},"CJ":{rp:4515,rk:3598,msg:""},"맞춤법제발":{rp:6036,rk:223,msg:"(*´ω`*) ♡"},"대도각참":{rp:4812,rk:2514,msg:""},"삿걋":{rp:4067,rk:5806,msg:"1분 내 누락 접, 우꽉은 먹음"},"카라향":{rp:4302,rk:4710,msg:"안 건들어도 물어요"},"실인아":{rp:null,rk:null,msg:"*.° ˚ .*:..。..。.:*. .*:..。..。.:*.° ˚.*"},"플레이시크":{rp:3827,rk:6793,msg:"너만이 나의 음악이었던 거야 에이미"},"l암흑l":{rp:4977,rk:1327,msg:"\"이곳을 거쳐가는 이여, 조국은 그대를 믿노라\""},"뙗쀒":{rp:4501,rk:3027,msg:"뱃지작"},"무덤위":{rp:5064,rk:1097,msg:"행복한 하루 보내세요!!!!!!!!!!"},"악마의재능":{rp:4551,rk:2811,msg:"랭하는데 사과를 왜함 반사치고 끝내면 그만"},"테토군인":{rp:3877,rk:6588,msg:"2024.10.11. ~"},"나는야민지이":{rp:3158,rk:6821,msg:""}};
 const SUBACC={"엔믹스":"우체국","실인아":"이우이잉","청월":"보영"};
 const WL=(w,l)=>`${w}승`;

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>랭크 점수 그래프 시안</title>
+<style>
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2) format("woff2");font-weight:100 599}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2) format("woff2");font-weight:600 900}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2) format("woff2")}
+body{margin:0;background:#0f0c0b;color:#f0e8dc;font-family:"Noto Sans KR",sans-serif}
+h1{font:400 26px "Black Han Sans";margin:20px 16px 4px}
+p.d{margin:0 16px 14px;color:#96887c;font-size:14px;line-height:1.6}
+.sw{display:flex;gap:8px;margin:0 16px 18px}.sw button{background:#241c19;border:1px solid #3e322c;color:#cbb;border-radius:99px;padding:6px 12px;font:700 12.5px "Noto Sans KR"}.sw button.on{background:#f0a060;color:#241309;border-color:#f0a060}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;padding:0 16px 50px}
+.c>b{display:block;font:400 21px "Black Han Sans"}.c>span{display:block;color:#96887c;font-size:12.5px;line-height:1.5;min-height:38px;margin-bottom:8px}
+.card{background:#181311;border-radius:14px;padding:12px 14px 10px}
+.rpgh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font:700 13px "Noto Sans KR";color:#cbb;gap:8px}
+svg{display:block;overflow:visible}svg text{font:700 10px "Noto Sans KR";fill:#ddd}svg .dd{font-weight:400;fill:#8f8279}
+.pill{display:flex;gap:4px}.pill button{background:none;border:1px solid #3e322c;color:#96887c;border-radius:99px;padding:2px 8px;font:700 11px "Noto Sans KR"}.pill button.on{border-color:#f0a060;color:#f0a060}
+.pill.fill button.on{background:#f0a060;color:#241309}
+.tabs{display:flex;gap:14px;margin-top:6px;border-top:1px solid #2c2320;padding-top:6px}.tabs button{background:none;border:0;color:#8f8279;font:700 12px "Noto Sans KR";padding:2px 0}.tabs button.on{color:#f0e8dc;box-shadow:0 8px 0 -6px #f0a060}
+.seg{display:flex;background:#241c19;border-radius:8px;padding:2px;margin-top:8px}.seg button{flex:1;background:none;border:0;color:#8f8279;font:700 11.5px "Noto Sans KR";padding:5px 0;border-radius:6px}.seg button.on{background:#3e322c;color:#f0e8dc}
+.scr{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scr::-webkit-scrollbar{display:none}
+.fade{position:relative}.fade:before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,#181311,transparent);z-index:1;pointer-events:none}
+.nav{display:flex;gap:6px}.nav button{width:26px;height:22px;border-radius:6px;border:1px solid #3e322c;background:none;color:#cbb;font:700 12px sans-serif}.nav button:disabled{opacity:.3}
+.mini{margin-top:6px;position:relative;height:22px}.mini .win{position:absolute;top:0;bottom:0;border:1px solid #f0a060;border-radius:4px;background:#f0a06018}
+.rng{width:100%;margin-top:6px;accent-color:#f0a060}
+.tip{font:400 11px "Noto Sans KR";color:#8f8279;margin-top:4px}
+</style></head><body>
+<h1>랭크 점수 그래프 시안 10개</h1>
+<p class="d">씨제이 실제 기록(12/22~01/02, 12개 점)으로 그렸어요. 버튼 시안은 기록이 길어졌을 때를 보려고 "두 달 예시"로 바꿔 볼 수 있어요(예시는 지어낸 숫자예요). 점수 변화량은 전처럼 쓰지 않았어요.</p>
+<div class="sw"><button class="on" data-d="cj">씨제이 실제 (12개)</button><button data-d="long">두 달 예시 (60개)</button></div>
+<div class="g" id="g"></div>
+<script>
+const CJ={"12/22":4587,"12/23":4700,"12/24":4629,"12/25":4922,"12/26":5061,"12/27":4702,"12/28":4945,"12/29":4324,"12/30":4515,"12/31":5145,"01/01":4879,"01/02":5174};
+const LONG=(()=>{const o={};let v=4300,d=new Date(2026,10,4);for(let i=0;i<60;i++){v+=Math.round((Math.sin(i*1.7)+Math.cos(i*.6))*110+(i%9==0?-180:25));o[(d.getMonth()+1+"").padStart(2,"0")+"/"+(d.getDate()+"").padStart(2,"0")]=v;d.setDate(d.getDate()+1)}return o})();
+const RPT=[[9500,"#b57cff"],[9000,"#5aa0ff"],[7500,"#e9f4f2"],[6000,"#ffd45e"],[4500,"#b9c2cc"],[0,"#c98a5a"]],col=r=>RPT.find(x=>r>=x[0])[1];
+let DATA=CJ,uid=0;
+/* 공통 그리기: D=[[날짜,값]..], W=그림 너비, opt.nums: all|ends|none, opt.every: 날짜 솎기 */
+function svg(D,W,opt={}){const H=118,P=18,v=D.map(d=>d[1]);if(D.length<2)return"";let lo=Math.min(...v),hi=Math.max(...v);if(hi-lo<200){const m=(hi+lo)/2;lo=m-100;hi=m+100}
+  const x=i=>P+(W-2*P)*i/(D.length-1),y=r=>16+(H-38)*(1-(r-lo)/(hi-lo)),pt=D.map((d,i)=>[x(i),y(d[1])]),id="g"+(uid++);
+  const path=pt.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" "),c=col(v.at(-1));
+  const mx=v.indexOf(Math.max(...v)),mn=v.indexOf(Math.min(...v)),n=opt.nums||"all",ev=opt.every||1,r=D.length>20?2.2:3.5;
+  const show=i=>n==="all"||(n==="ends"&&(i===D.length-1||i===mx||i===mn||i===0));
+  return `<svg viewBox="0 0 ${W} ${H}" width="${opt.px?W+"px":"100%"}" height="${opt.px?H+"px":""}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+  <path d="${path} L${pt.at(-1)[0]} ${H-20} L${pt[0][0]} ${H-20}Z" fill="url(#${id})"/><path d="${path}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>
+  ${pt.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${r}" fill="${col(v[i])}" stroke="#181311" stroke-width="1.5"/>${show(i)?`<text x="${q[0]}" y="${q[1]-8}" text-anchor="middle">${v[i]}</text>`:""}`).join("")}
+  ${D.map((d,i)=>((D.length-1-i)%ev===0)?`<text class="dd" x="${x(i)}" y="${H-5}" text-anchor="middle">${d[0]}</text>`:"").join("")}</svg>`}
+const E=()=>Object.entries(DATA),last=k=>E().slice(-k);
+const RANGES=[["1주",7],["2주",14],["1달",30],["2달",60],["전체",1e9]];
+function btns(cls,sel,list=RANGES){return `<div class="${cls}">${list.map(([t,k])=>`<button data-k="${k}" class="${k==sel?"on":""}">${t}</button>`).join("")}</div>`}
+function thin(D){return Math.max(1,Math.ceil(D.length/7))}
+const V=[
+ ["1","최근 7개 + 옆으로 밀기","처음엔 최근 7개가 보이고, 왼쪽으로 밀면 이전 기록이 나와요. 점 사이 간격은 늘 같아요.",el=>{const D=E(),W=Math.max(330,44*D.length+36);el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b></div><div class="scr fade">${svg(D,W,{px:1})}</div><div class="tip">← 밀어서 이전 기록</div>`;const s=el.querySelector(".scr");s.scrollLeft=s.scrollWidth}],
+ ["2","기간 단추 (제목 오른쪽, 테두리)","1주·2주·1달·전체 중 고르면 그 기간만 한 화면에 그려요. 점이 많으면 날짜는 솎아서 보여요.",el=>{let k=7;const f=()=>{const D=last(k);el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b>${btns("pill",k,RANGES.filter(r=>r[1]!==60))}</div>${svg(D,330,{every:thin(D),nums:D.length>10?"ends":"all"})}`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{k=+b.dataset.k;f()})};f()}],
+ ["3","기간 단추 (그래프 아래 밑줄 탭)","2번과 같은데 단추를 그래프 아래에 탭 모양으로 놓았어요. 제목 줄이 깔끔해요.",el=>{let k=7;const f=()=>{const D=last(k);el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b></div>${svg(D,330,{every:thin(D),nums:D.length>10?"ends":"all"})}${btns("tabs",k,[["1주",7],["2주",14],["1달",30],["2달",60]])}`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{k=+b.dataset.k;f()})};f()}],
+ ["4","기간 단추 (아래 칸 나눔)","그래프 아래에 칸을 나눈 단추. 손가락으로 누르기 가장 쉬워요.",el=>{let k=7;const f=()=>{const D=last(k);el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b></div>${svg(D,330,{every:thin(D),nums:D.length>10?"ends":"all"})}${btns("seg",k,[["1주",7],["2주",14],["1달",30],["2달",60],["전체",1e9]])}`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{k=+b.dataset.k;f()})};f()}],
+ ["5","기간 단추 (채운 주황)","2번 모양인데 고른 단추를 주황으로 채웠어요. 지금 어느 기간인지 더 잘 보여요.",el=>{let k=7;const f=()=>{const D=last(k);el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b>${btns("pill fill",k,[["1주",7],["1달",30],["전체",1e9]])}</div>${svg(D,330,{every:thin(D),nums:D.length>10?"ends":"all"})}`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{k=+b.dataset.k;f()})};f()}],
+ ["6","밀기 + 아래 작은 전체 줄","1번처럼 밀고, 아래 얇은 전체 그래프에 지금 보는 구간이 네모로 표시돼요.",el=>{const D=E(),W=Math.max(330,44*D.length+36);el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b></div><div class="scr fade">${svg(D,W,{px:1})}</div><div class="mini">${miniLine(D)}<div class="win"></div></div>`;const s=el.querySelector(".scr"),w=el.querySelector(".win");const u=()=>{const a=s.scrollLeft/s.scrollWidth,b=s.clientWidth/s.scrollWidth;w.style.left=a*100+"%";w.style.width=b*100+"%"};s.onscroll=u;s.scrollLeft=s.scrollWidth;u()}],
+ ["7","7개씩 넘기기 (화살표)","최근 7개만 보이고, 오른쪽 위 화살표로 한 주씩 앞뒤로 넘겨요.",el=>{const D=E();let end=D.length;const f=()=>{const S=D.slice(Math.max(0,end-7),end);el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b><div class="nav"><button ${end<=7?"disabled":""}>‹</button><button ${end>=D.length?"disabled":""}>›</button></div></div>${svg(S,330)}<div class="tip">${S[0][0]} ~ ${S.at(-1)[0]}</div>`;const [p,n]=el.querySelectorAll("button");p.onclick=()=>{end=Math.max(7,end-7);f()};n.onclick=()=>{end=Math.min(D.length,end+7);f()}};f()}],
+ ["8","전체를 한 화면에 (숫자는 중요한 것만)","밀기·단추 없이 전부 보여 주고, 숫자는 처음·최고·최저·지금만 써서 겹치지 않게 해요.",el=>{const D=E();el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b></div>${svg(D,330,{every:thin(D),nums:D.length>7?"ends":"all"})}`}],
+ ["9","단추 + 길면 주 단위로 묶기","1주·2주는 하루씩, 1달·2달은 주마다 마지막 점수 하나로 묶어서 점이 늘 적당히 보여요.",el=>{let k=7;const f=()=>{let D=last(k);if(k>=30){const o=[];for(let i=D.length-1;i>=0;i-=7)o.unshift(D[i]);D=o}el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b>${btns("pill",k,[["1주",7],["2주",14],["1달",30],["2달",60]])}</div>${svg(D,330,{every:thin(D)})}${k>=30?'<div class="tip">한 점 = 한 주의 마지막 점수</div>':""}`;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{k=+b.dataset.k;f()})};f()}],
+ ["10","단추 + 밀기 같이","1주·2주·1달·2달을 고르면 그 기간을 그리고, 1달 이상은 한 화면에 7개 간격으로 그려서 옆으로 밀어요.",el=>{let k=7;const f=()=>{const D=last(k),W=D.length>7?Math.max(330,44*D.length+36):330;el.innerHTML=`<div class="rpgh"><b>랭크 점수 변화</b>${btns("pill",k,[["1주",7],["2주",14],["1달",30],["2달",60]])}</div><div class="scr ${D.length>7?"fade":""}">${svg(D,W,{px:1})}</div>`;const s=el.querySelector(".scr");s.scrollLeft=s.scrollWidth;el.querySelectorAll("button").forEach(b=>b.onclick=()=>{k=+b.dataset.k;f()})};f()}],
+];
+function miniLine(D){const W=300,H=22,v=D.map(d=>d[1]),lo=Math.min(...v),hi=Math.max(...v)||1;return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="22" preserveAspectRatio="none"><path d="${D.map((d,i)=>(i?"L":"M")+(W*i/(D.length-1)).toFixed(1)+" "+(3+(H-6)*(1-(d[1]-lo)/(hi-lo||1))).toFixed(1)).join(" ")}" fill="none" stroke="#8f8279" stroke-width="1.5"/></svg>`}
+function render(){const g=document.getElementById("g");g.innerHTML="";uid=0;V.forEach(([k,t,d,fn])=>{const c=document.createElement("div");c.className="c";c.innerHTML=`<b>${k}. ${t}</b><span>${d}</span><div class="card"></div>`;g.appendChild(c);fn(c.querySelector(".card"))})}
+document.querySelectorAll(".sw button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".sw button").forEach(x=>x.classList.toggle("on",x===b));DATA=b.dataset.d==="cj"?CJ:LONG;render()});
+document.fonts.ready.then(render);
+</script></body></html>

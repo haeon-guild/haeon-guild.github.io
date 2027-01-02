@@ -13,15 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="마피아42 길드 해온의 시즌19 길드랭크전 승 수를 모아 보여 주는 전적 페이지입니다. 이번 주, 월별, 시즌 누적 탭으로 길드원별 승 수를 보고, 이름을 누르면 직업별 승 수와 주차별 기록이 펼쳐집니다. 어두운 갈색 바탕에 게임 직업 그림이 은은하게 깔린 목록형 순위표.">
 <link rel="artifact-thumbnail" href="thumb.png">
-<link rel="preload" href="f/nk400.woff2?v=20270102224350" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/bhs.woff2?v=20270102224350" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/nk400.woff2?v=20270103014135" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/bhs.woff2?v=20270103014135" as="font" type="font/woff2" crossorigin>
 <style>
 /* 사이트에 쓰인 글자만 담은 글꼴 (직접 올림) */
-@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20270102224350) format("woff2");font-weight:100 599;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20270102224350) format("woff2");font-weight:600 900;font-display:swap}
-@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20270102224350) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Noto Sans KR";src:url(f/sym2.woff2?v=20270102224350) format("woff2");unicode-range:U+2727;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym2.woff2?v=20270102224350) format("woff2");unicode-range:U+2727;font-weight:600 900;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20270102224350) format("woff2");unicode-range:U+02DA;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20270102224350) format("woff2");unicode-range:U+02DA;font-weight:600 900;font-display:swap}/*원래 글씨체에 없는 기호*/
-@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20270102224350) format("woff2");unicode-range:U+B657,U+B9E2,U+C012;font-display:swap}/*채움*/
+@font-face{font-family:"Noto Sans KR";src:url(f/nk400.woff2?v=20270103014135) format("woff2");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/nk700.woff2?v=20270103014135) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url(f/bhs.woff2?v=20270103014135) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(f/sym2.woff2?v=20270103014135) format("woff2");unicode-range:U+2727;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym2.woff2?v=20270103014135) format("woff2");unicode-range:U+2727;font-weight:600 900;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20270103014135) format("woff2");unicode-range:U+02DA;font-weight:100 599;font-display:swap}@font-face{font-family:"Noto Sans KR";src:url(f/sym.woff2?v=20270103014135) format("woff2");unicode-range:U+02DA;font-weight:600 900;font-display:swap}/*원래 글씨체에 없는 기호*/
+@font-face{font-family:"Black Han Sans";src:url(f/bhsfill.woff2?v=20270103014135) format("woff2");unicode-range:U+B657,U+B9E2,U+C012;font-display:swap}/*채움*/
 .swapwrap{overflow:hidden}
 </style>
 <style>
@@ -127,7 +127,7 @@ addEventListener("pageshow",()=>window.scrollTo(0,0));
 </script>
 <script>
 /* 새 버전이 올라가 있으면 예전 사본 대신 새로 받아서 보여 줌 (주소는 그대로) */
-var BUILD="20270102224350";
+var BUILD="20270103014135";
 (function(){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD=\x22(\d+)\x22/);
   if(m&&m[1]!==BUILD&&sessionStorage.getItem("rl")!==m[1]){sessionStorage.setItem("rl",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();
 </script>
@@ -224,7 +224,9 @@ h1{font-size:44px;margin-top:6px}
 .pf .ph .a img,.pf .faces .f img{position:absolute;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
 .pf .ph .a img{-webkit-mask-image:none;mask-image:none}
 .rpg{margin:18px 0 4px}.rpgh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font:700 13px "Noto Sans KR";color:#cbb}.rpgh span{font-size:12px}
-.rpg svg{display:block;overflow:visible}.rpg text{font:700 10px "Noto Sans KR";fill:#ddd}.rpg .rpgd{font-weight:400;fill:#8f8279}
+.rpg svg{display:block;overflow:visible}
+.rpgs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px);mask-image:linear-gradient(90deg,transparent,#000 22px)}.rpgs::-webkit-scrollbar{display:none}
+.rpgm{position:relative;height:22px;margin-top:6px}.rpgm i{position:absolute;top:0;bottom:0;border:1px solid #f0a060;border-radius:4px;background:#f0a06018;pointer-events:none}.rpg text{font:700 10px "Noto Sans KR";fill:#ddd}.rpg .rpgd{font-weight:400;fill:#8f8279}
 .rpg .rpgl{stroke-dasharray:1;stroke-dashoffset:1}.rpg .rpga,.rpg .rpgp{opacity:0}
 .rpg.on .rpgl{transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);stroke-dashoffset:0}.rpg.on .rpga{transition:opacity .8s .35s;opacity:1}.rpg.on .rpgp{transition:opacity .35s var(--d);opacity:1}/*랭크 그래프*/
 .pf .ph .a img{transition:opacity .45s ease}
@@ -438,14 +440,19 @@ function warmFull(){const L2=[...document.querySelectorAll("#list .row[data-n]")
   let i=0;const next=()=>{if(i>=L2.length)return;fetchFull(L2[i++]).then(()=>(window.requestIdleCallback||setTimeout)(next))};next()}
 /* 본프로필 랭크 점수 변화 (꺾은선 + 아래 면) — 내려서 보이면 선이 그려짐 */
 function rpGraph(n){const D=Object.entries(RPH[n]||{});if(D.length<2)return"";
-  const W=330,H=118,P=18,v=D.map(d=>d[1]);let lo=Math.min(...v),hi=Math.max(...v);if(hi-lo<200){const m=(hi+lo)/2;lo=m-100;hi=m+100}
+  const many=D.length>7,W=many?44*D.length+36:330,H=118,P=18,v=D.map(d=>d[1]);let lo=Math.min(...v),hi=Math.max(...v);if(hi-lo<200){const m=(hi+lo)/2;lo=m-100;hi=m+100}
   const x=i=>P+(W-2*P)*i/(D.length-1),y=r=>16+(H-38)*(1-(r-lo)/(hi-lo)),pt=D.map((d,i)=>[x(i),y(d[1])]);
   const path=pt.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" "),c=rpColor(v.at(-1));
-  return `<div class="rpg"><div class="rpgh"><b>랭크 점수 변화</b></div>
-  <svg viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="rpgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+  /* 점이 7개를 넘으면 최근 7개만 보이고 옆으로 밀기 + 아래 작은 전체 줄 (시안 6번) */
+  const mini=many?`<div class="rpgm"><svg viewBox="0 0 300 22" width="100%" height="22" preserveAspectRatio="none"><path d="${v.map((r,i)=>(i?"L":"M")+(300*i/(v.length-1)).toFixed(1)+" "+(3+16*(1-(r-lo)/(hi-lo))).toFixed(1)).join(" ")}" fill="none" stroke="#8f8279" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><i></i></div>`:"";
+  return `<div class="rpg${many?" many":""}"><div class="rpgh"><b>랭크 점수 변화</b></div>${many?'<div class="rpgs">':""}
+  <svg viewBox="0 0 ${W} ${H}" ${many?`width="${W}" height="${H}"`:'width="100%"'}><defs><linearGradient id="rpgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
   <path class="rpga" d="${path} L${pt.at(-1)[0]} ${H-20} L${pt[0][0]} ${H-20}Z" fill="url(#rpgg)"/><path class="rpgl" pathLength="1" d="${path}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>
   ${pt.map((q,i)=>`<g class="rpgp" style="--d:${(.25+.6*i/(D.length-1)).toFixed(2)}s"><circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${rpColor(v[i])}" stroke="#181311" stroke-width="1.5"/><text x="${q[0]}" y="${q[1]-8}" text-anchor="middle">${v[i]}</text></g>`).join("")}
-  ${D.map((d,i)=>`<text class="rpgd" x="${x(i)}" y="${H-5}" text-anchor="middle">${d[0]}</text>`).join("")}</svg></div>`}
+  ${D.map((d,i)=>`<text class="rpgd" x="${x(i)}" y="${H-5}" text-anchor="middle">${d[0]}</text>`).join("")}</svg>${many?"</div>"+mini:""}</div>`}
+function rpInit(g){const sc=g.querySelector(".rpgs");if(!sc)return;const w=g.querySelector(".rpgm i");
+  const u=()=>{const a=sc.scrollLeft/sc.scrollWidth,b=sc.clientWidth/sc.scrollWidth;w.style.left=(a*100)+"%";w.style.width=(b*100)+"%"};
+  sc.addEventListener("scroll",u,{passive:true});sc.scrollLeft=sc.scrollWidth;u();if(!sc.clientWidth)setTimeout(()=>{sc.scrollLeft=sc.scrollWidth;u()},350)}
 const rpIO=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.bottom<0){e.target.classList.add("on");rpIO.unobserve(e.target)}}),{threshold:[0,.4],rootMargin:"0px 0px -15% 0px"}):null;
 let opening=false;
 async function profile(n){
@@ -471,7 +478,7 @@ async function profile(n){
   if(hi){const ok=hi.decode().catch(()=>{});const quick=await Promise.race([ok.then(()=>1),new Promise(r=>setTimeout(()=>r(0),150))]);
     if(!quick){const sm=hi.getAttribute("src");if(sm)ph.querySelector(".a").style.setProperty("--pv",`url(${blr(sm.replace(/^(s|p)\/x\//,"$1/"))})`);
       ph.classList.add("ld");ok.then(()=>requestAnimationFrame(()=>ph.classList.remove("ld")))}}
-  opening=false;{const g=$("pfs").querySelector(".rpg");if(g){rpIO?rpIO.observe(g):g.classList.add("on")}}
+  opening=false;{const g=$("pfs").querySelector(".rpg");if(g){requestAnimationFrame(()=>requestAnimationFrame(()=>rpInit(g)));rpIO?rpIO.observe(g):g.classList.add("on")}}
   $("pf").className="pf on v"+V;document.body.style.overflow="hidden";coverPh(true);$("pfx").focus();placeSheet();
 }
 function placeSheet(){const sh=$("pfs");sh.style.top="";sh.scrollTop=0;
